@@ -4,5 +4,5 @@ Welcome to the XSRFProbe wiki!
 > 
 > The wiki is currently under development. Check back later for the complete version. :)
 
-# Compatability & Dependencies
+### Compatability & Dependencies
 
