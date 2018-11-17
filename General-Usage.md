@@ -41,21 +41,21 @@ Optional Arguments:
   --random-agent        Use random user-agents for making requests
   --version             Display the version of XSRFProbe and exit.
 ```
-### Scan a single site
+### Main Domain
 Option: `-u` or `--url`
 
 The main URL of the site you want to scan.
 
-`python xsrfprobe.py -u http://www.somesite.tld`
+`python xsrfprobe.py -u http://example.com`
 > __NOTE:__
 > XSRFProbe has a well efficient built-in crawler, so only the site's domain will work. 
 
 ### Adding Cookies
 Option: `-c` or `--cookies`
 
-This option helps you to supply external custom cookies which will be used during all requests. See [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage) for more info on why you should use cookies.
+This option helps you to supply a comma separated list of external custom cookies which will be used during all requests. See [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage) for more info on why you should use cookies.
 
-```python3 xsstrike.py -u "http://example.com/page.php?q=query" -c "PHPSESSID=i837c5n83u4, _gid=jdhfbuysf"```
+```python3 xsrfprobe.py -u http://example.com -c "PHPSESSID=i837c5n83u4, _gid=jdhfbuysf"```
 
 ### Custom User-Agent
 Option: `--user-agent`
@@ -69,14 +69,14 @@ Option: `--timeout` | Default: `7`
 
 It is possible to specify a number of seconds to wait before considering the HTTP(S) request timed out. The valid value is an `int`, for instance if you want to set the timeout value to 10 seconds, you might use
 
-`python xsstrike.py -u "http://example.com" --timeout 10`
+`python xsrfprobe.py -u http://example.com --timeout 10`
 
 ### Request Delay
 Option: `-d` or `--delay` | Default: `0`
 
 It is possible to specify a number of seconds to hold between each HTTP(S) request. The valid value is an `int`, for instance if you want to set the delay value to 2 seconds, you might use:
 
-`python xsstrike.py -u "http://example.com" -d 2`
+`python xsrfprobe.py -u "http://example.com" -d 2`
 
 ### Custom HTTP Headers
 Option: `--headers`
@@ -94,7 +94,7 @@ This option enables you to make requests using random user-agents for different 
 
 `python xsrfprobe.py -u http://example.com --random-agent`.
 > __NOTE:__
-> Using this argument is not recommended. For more info on why you should and why you shouldn't use,  see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
+> Using this argument is not recommended. For more info on when you should and why you shouldn't use,  see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
 
 ### Character Generation
 Option: `--max-chars` | Default: `6`
@@ -105,12 +105,19 @@ This option enables you to supply the length of form submission string values wh
 > __NOTE:__
 > The additional headers which you'll supply will be appended to a list of default headers. For more info on controlling headers, see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
 
+### Excluding Directories
+Option: `--exclude`
+
+This option enables you to supply a comma separated list of directories which are out of scope and will not be scanned. See [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage) for more info.
+
+```python3 xsrfprobe.py -u http://example.com --exclude "sensitive_dir/, dontscanme/"```
+
 ### Controlling Verbosity
 Option: `-q` or `--quiet`
 
 It is possible to control XSRFProbe's verbose output using `-q/--quiet` option as follows:
 
-`python xsstrike.py -u http://example.com --quiet`
+`python xsrfprobe.py -u http://example.com --quiet`
 > __NOTE:__
 > Using this option significantly decreases the output, and xsrfprobe will only report to the terminal only if some significant vulnerability is found. You will also not know what going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
 
@@ -126,10 +133,11 @@ Option: `--update`
 
 If this option is enabled, XSRFProbe will check for updates. If a newer version will available, XSRFProbe will download and merge the updates into the current directory.
 
-`python xsstrike.py --update`
+`python xsrfprobe.py --update`
+
 ### XSRFProbe Version
 Option: `--version`
 
 This option displays the current version of XSRFProbe which you're using.
 
-`python xsstrike.py --update`
+`python xsrfprobe.py --update`
