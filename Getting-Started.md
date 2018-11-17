@@ -4,7 +4,7 @@ Originally built on Python 2, XSRFProbe later was migrated to Python 3 due to so
 XSRFProbe is now fully compatible with __Python 3.x__ (preferably > 3.4) versions at present.
 
 ### Operating Systems
-XSRFProbe has been tested on Linux (Arch, Debian, Ubnutu), Termux, Mac, and works as expected. Feel free to [report](https://github.com/0xInfection/XSRFProbe/issues/new) any bugs you might encounter.
+XSRFProbe has been tested on Linux (Arch, Debian, Ubuntu), Windows and Mac, and works as expected. Feel free to [report](https://github.com/0xInfection/XSRFProbe/issues/new) any bugs you might encounter.
 
 ### Colors
 Mac & Windows doesn't support ANSI escape sequences so the output won't be colored on Mac & Windows. However you can still use XSRFProbe on them.
@@ -17,3 +17,19 @@ XSRFProbe needs some libraries to run efficiently. Apart from in-built libraries
 - stringdist
 
 Rest of the Python libraries used by XSRFProbe are standard libraries which come pre-installed with a Python 3.x interpreter.
+
+### Installation
+➲ Clone the repo locally and navigate to the directory.
+```
+git clone https://github.com/0xinfection/XSRFProbe.git
+cd XSRFProbe/
+```
+➲ Install the dependencies.
+```
+pip3 install -r requirements.txt
+```
+➲ Launch the script.
+```
+python3 xsrfprobe.py
+```
+You'll see the list of arguments XSRFProbe takes in. Let the scanner load up. It confirms that the site is up and thus the scanning process begins. For more info, head over to the [usage](https://github.com/0xinfection/xsrfprobe/wiki/Usage) section.
