@@ -35,4 +35,4 @@ pip3 install -r requirements.txt
 ```
 python3 xsrfprobe.py
 ```
-You'll see the list of arguments XSRFProbe takes in. Let the scanner load up. It confirms that the site is up and thus the scanning process begins. For more info, head over to the [usage](https://github.com/0xinfection/xsrfprobe/wiki/Usage) section.
+You'll see the list of arguments XSRFProbe takes in. Let the scanner load up. It confirms that the site is up and thus the scanning process begins. For more info, head over to the [usage](https://github.com/0xinfection/xsrfprobe/wiki/General-Usage) section.
