@@ -1,4 +1,4 @@
-## Compatability
+## Compatibility
 ### Python Versions
 Originally built on Python 2, XSRFProbe later was migrated to Python 3 due to some missing features in Python 2.x versions which did not allow optimised performance and even caused some dependency issues.
 
