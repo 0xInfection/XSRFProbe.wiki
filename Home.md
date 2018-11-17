@@ -4,11 +4,17 @@ Welcome to the XSRFProbe wiki!
 > 
 > The wiki is currently under development. Check back later for the complete version. :)
 
-### Compatability & Dependencies
-- [Python Version]())
-- [Operating Systems]())
-- [Colors]())
-- [Dependencies]())
+### Getting Started
+- [Python Versions]()
+- [Operating Systems]()
+- [Colors]()
+- [Dependencies]()
+
+### Using XSRFProbe
+- `Undergoing construction`
 
 
+### Contributing
 
+
+### Reporting Bugs
