@@ -67,16 +67,16 @@ This option (`--user-agent`) enables you to supply custom user-agent value. For 
 ### Request Timeout
 Option: `--timeout` | Default: `7`
 
-It is possible to specify a number of seconds to wait before considering the HTTP(S) request timed out.
+It is possible to specify a number of seconds to wait before considering the HTTP(S) request timed out. The valid value is an `int`, for instance if you want to set the timeout value to 10 seconds, you might use
 
-`python xsstrike.py -u "http://example.com/page.php?q=query" --timeout=4`
+`python xsstrike.py -u "http://example.com" --timeout 10`
 
 ### Request Delay
 Option: `-d` or `--delay` | Default: `0`
 
 It is possible to specify a number of seconds to hold between each HTTP(S) request. The valid value is an `int`, for instance if you want to set the delay value to 2 seconds, you might use:
 
-`python xsstrike.py -u "http://example.com/page.php?q=query" -d 2`
+`python xsstrike.py -u "http://example.com" -d 2`
 
 ### Custom HTTP Headers
 Option: `--headers`
