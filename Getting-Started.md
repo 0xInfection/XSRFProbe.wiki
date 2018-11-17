@@ -10,7 +10,9 @@ XSRFProbe has been tested on Linux (Arch, Debian, Ubuntu), Windows and Mac, and 
 Mac & Windows doesn't support ANSI escape sequences so the output won't be colored on Mac & Windows. However you can still use XSRFProbe on them.
 
 ### Dependencies
-XSRFProbe needs some libraries to run efficiently. Apart from in-built libraries, some require installation via `pip`. You can do a `pip3 install -r requirements.txt` to get it done. Following are the dependencies: 
+XSRFProbe needs some libraries to run efficiently. Apart from in-built libraries, some require installation via `pip`.
+
+Following are the dependencies that XSRFProbe engine requires: 
 - requests
 - lxml
 - bs4
