@@ -107,7 +107,7 @@ This option enables you to supply the length of form submission string values wh
 python xsrfprobe.py -u http://example.com --headers "Accept=text/php, DNT=1"
 ```
 > __NOTE:__
-> The additional headers which you'll supply will be appended to a list of default headers. For more info on controlling headers, see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
+> The length of the form submissions are crucial. For more info on controlling charter generation, see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
 
 ### Excluding Directories
 Option: `--exclude`
