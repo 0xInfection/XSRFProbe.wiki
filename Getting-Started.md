@@ -1,3 +1,4 @@
+## Compatability
 ### Python Versions
 Originally built on Python 2, XSRFProbe later was migrated to Python 3 due to some missing features in Python 2.x versions which did not allow optimised performance and even caused some dependency issues.
 
@@ -20,7 +21,7 @@ Following are the dependencies that XSRFProbe engine requires:
 
 Rest of the Python libraries used by XSRFProbe are standard libraries which come pre-installed with a Python 3.x interpreter.
 
-### Installation
+## Installation
 ➲ Clone the repo locally and navigate to the directory.
 ```
 git clone https://github.com/0xinfection/XSRFProbe.git
