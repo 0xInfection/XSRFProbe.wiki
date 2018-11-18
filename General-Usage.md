@@ -42,7 +42,7 @@ Optional Arguments:
   --random-agent        Use random user-agents for making requests
   --version             Display the version of XSRFProbe and exit.
 ```
-### Main Domain
+### The Main Domain
 Option: `-u` or `--url`
 
 The main URL of the site you want to scan.
