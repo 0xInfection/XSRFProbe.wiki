@@ -45,7 +45,10 @@ Lets get started with the documentation!
         - [Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
 ### Contributing
-You are most welcome to contribute to XSRFProbe. Raise an [issue](https://github.com/0xinfection/xsrfprobe/issues/new) or start up a pull request!
+- [Contributing to XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
+    - [Conditions](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#conditions)
+    - [New Pull Requests](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#for-new-pull-requests)
+    - [Coding Style Tips](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#code-contribution-tips)
 
 ### Reporting Bugs
 This is a beta release , and I know ofc that there will be bugs, feel free to voice you concerns via the [issue-tracker](https://github.com/0xinfection/xsrfprobe/issues/) on GitHub. However, if it is a dependency issue, you must state:
