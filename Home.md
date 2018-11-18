@@ -1,8 +1,6 @@
-Welcome to the XSRFProbe wiki!
+Welcome to the XSRFProbe Wiki!
 
-> __NOTE:__
-> 
-> The wiki is currently under development. Check back later for the complete version. :)
+<img src="https://i.imgur.com/wh3stZPl.png" alt="xsrf-logo">
 
 ### [Getting Started](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started)
 - [Compatibility](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#compatability)
