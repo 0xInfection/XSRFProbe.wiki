@@ -33,7 +33,7 @@ It means XSRFProbe has successfully DoS'ed the site, by sending a horde of reque
 - 50x (Internal Error)
 - 429 (Too Many Requests)
 
-#### I am getting `__VULNERABLE__` in various endpoints, but they're not. Why?
+#### I am getting `VULNERABLE` in various endpoints, but they're not. Why?
 This is a beta release of XSRFProbe v2 and it is quite possible for this tool to give out some false positive, although significant efforts have been made to eliminate False Positives. However, no False Negatives are produced.
 
 Keep a watch on this repo for further development.
