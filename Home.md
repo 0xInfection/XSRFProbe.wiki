@@ -1,4 +1,4 @@
-Welcome to the XSRFProbe Wiki!
+Welcome to the [__XSRFProbe Wiki__](https://github.com/0xinfection/xsrfprobe/wiki/)!
 
 <img src="https://i.imgur.com/wh3stZPl.png" alt="xsrf-logo">
 
