@@ -7,8 +7,7 @@ Following are the various checks XSRFProbe executes before declaring any endpoin
 Checks on whether the site validates Cross-Origin requests.
 - [__Referer Based Forgery Checks__](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Referer.py) - 
 Checks on whether the site validates Referer-based requests.
-- [__Anti-CSRF Token Detection__](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Token.py) -  
-Checks on whether the site validates requests with Anti-CSRF tokens. XSRFProbe has a [list of tokens](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py) with which it compares every parameter of all requests (both GET and POST, POST has higher precedence over GET type requests).
+- [__Anti-CSRF Token Detection__](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Token.py) - Checks on whether the site validates requests with Anti-CSRF tokens. XSRFProbe has a [list of tokens](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py) with which it compares every parameter of all requests (both GET and POST, POST has higher precedence over GET type requests).
 - [__Token Strength Calculation__](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Entropy.py) - 
 Next XSRFProbe now goes for a basic strength check for the Anti-CSRF token (if discovered). As a standard it is by default set 5 bytes as minimum and 256 bytes as maximum token length.
 - [__Token Randomness Calculation__](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Entropy.py) - 
