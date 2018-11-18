@@ -55,6 +55,6 @@ Lets get started with the documentation!
 - [How to Submit](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#how-to-submit-bugs)
     - [Avoiding Duplicates](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#avoid-duplicates)
     - [Full Description](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#full-description)
-    - [Your Runtime Environment](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#your-environment)
+    - [Runtime Environment](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#your-environment)
     - [Reproduction Steps](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#reproduction-steps)
     - [Potential Cuase/Fix](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#potential-causefix)
