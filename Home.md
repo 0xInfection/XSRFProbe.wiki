@@ -14,7 +14,7 @@ Welcome to the XSRFProbe wiki!
 
 ### Using XSRFProbe
 - [General Usage](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage)
-    - [Arguments List](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#arguments-list)
+    - [XSRFProbe Arguments List](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#arguments-list)
     - [Adding the Main Domain](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#the-main-domain)
     - [Adding Cookies for Requests](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies)
     - [Using Custom User-Agent](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#custom-user-agent)
