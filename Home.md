@@ -40,7 +40,7 @@ Lets get started with the documentation!
 - [I am getting `VULNERABLE` in various endpoints, but they're not. Why?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-am-getting-vulnerable-in-various-endpoints-but-theyre-not-why)
 
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
-- [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
+- [The Generalised Workflow](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
     - [Types of Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#types-of-checks)
         - [Origin Based Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#origin-based-forgery-checks)
         - [Referer Based Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#referer-based-forgery-checks)
