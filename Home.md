@@ -30,6 +30,15 @@ Lets get started with the documentation!
 - [__Advanced Usage__](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage)
     - [Environment Configuration Variables](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage#xsrfprobe-configuration-variables)
 
+### [Some Common FAQs](https://github.com/0xInfection/XSRFProbe/wiki/FAQs)
+- [Why should I supply cookies?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-should-i-supply-cookies)
+- [Why is using random-user-agents not recommended?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended)
+- [What if I want my own custom headers while making requests?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-if-i-want-my-own-custom-headers-while-making-requests)
+- [What is the buzz about form field generation?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-is-the-buzz-about-form-field-generation)
+- [I have some directories which I don't want to scan, is it possible?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-have-some-directories-which-i-dont-want-to-scan-is-it-possible)
+- [During scanning I received a `HTTPError`, what happened?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#during-scanning-i-received-a-httperror-what-happened)
+- [I am getting `VULNERABLE` in various endpoints, but they're not. Why?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-am-getting-vulnerable-in-various-endpoints-but-theyre-not-why)
+
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
 - [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
     - [Types of Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#types-of-checks)
@@ -57,4 +66,4 @@ Lets get started with the documentation!
     - [Full Description](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#full-description)
     - [Runtime Environment](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#your-environment)
     - [Reproduction Steps](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#reproduction-steps)
-    - [Potential Cuase/Fix](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#potential-causefix)
+    - [Potential Cause/Fix](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#potential-causefix)
