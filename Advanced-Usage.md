@@ -1,7 +1,9 @@
 __XSRFProbe__ is a toolkit intended to be highly flexible and customisable. Everything the scanner does can be controlled via the [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) configuration file.
 
 ### XSRFProbe Configuration Variables:
-XSRFProbe has got full customisation over its runtime environment. In case if you don't want to enter parameters everytime, you can head over to [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) file and edit them as per your need. Now next time, when you make want to run the tool, just fire it up with `python xsrfprobe.py` and the tool will run according to your configurations set! They are as following:
+XSRFProbe has got full customisation over its runtime environment. In case if you don't want to enter parameters everytime, you can head over to [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) file and edit them as per your need. Now next time, when you make want to run the tool, just fire it up with `python xsrfprobe.py` and the tool will run according to your configurations set! 
+
+They are as following:
 - [`SITE_URL`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L18) - The main site domain which you want to scan.
 - [`DEBUG_MODE`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L21) - Setting this to `False` means decreasing verbosity. This option is equivalent to supplying the [`-q/--quiet`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#controlling-verbosity) argument.
 - [`USER_AGENT`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L28) - The user agent with which you might want to run the entire scanning process. the Default value is set to `Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0; .NET CLR 2.0.50727; .NET CLR 3.0.4506.2152; .NET CLR 3.5.30729)`, a standard Windows browser user-agent.
