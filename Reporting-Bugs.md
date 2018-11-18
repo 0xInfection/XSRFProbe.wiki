@@ -1,4 +1,4 @@
-Do you have a bug you're facing? Report it!
+Do you have a bug you're facing? Report it! Feel free to voice you concerns via the [issue-tracker](https://github.com/0xinfection/xsrfprobe/issues/) on GitHub.
 ### Before Submitting
 Before submitting a issue make sure you:
 - Are using the latest version of XSRFProbe.
