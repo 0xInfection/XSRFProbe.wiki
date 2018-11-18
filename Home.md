@@ -1,6 +1,6 @@
 Welcome to the [__XSRFProbe Wiki__](https://github.com/0xinfection/xsrfprobe/wiki/)!
 
-<img src="https://i.imgur.com/wh3stZPl.png" alt="xsrf-logo">
+<img src="https://i.imgur.com/Pu1k4Mhl.png" alt="xsrf-logo">
 
 Lets get started with the documentation!
 ### [Getting Started](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started)
