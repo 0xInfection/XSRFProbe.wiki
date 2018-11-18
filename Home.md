@@ -34,6 +34,10 @@ Welcome to the XSRFProbe wiki!
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
 - [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
     - [Types of Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#types-of-checks)
+        - Origin Based Forgery Checks
+        - Referer Based Forgery Checks
+        - Anti-CSRF Token Detection
+        - 
 
 ### Contributing
 
