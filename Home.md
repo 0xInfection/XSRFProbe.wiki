@@ -32,7 +32,7 @@ Welcome to the XSRFProbe wiki!
     - [Configuration Variables](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage#xsrfprobe-configuration-variables)
 
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
-    - [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
+- [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
 
 ### Contributing
 
