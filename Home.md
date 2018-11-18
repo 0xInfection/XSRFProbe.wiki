@@ -13,7 +13,7 @@ Welcome to the XSRFProbe wiki!
 - [Installation](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#installation)
 
 ### Using XSRFProbe
-- [General Usage](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage)
+- [__General Usage__](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage)
     - [XSRFProbe Arguments List](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#arguments-list)
     - [Adding the Main Domain](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#the-main-domain)
     - [Adding Cookies for Requests](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies)
@@ -28,8 +28,8 @@ Welcome to the XSRFProbe wiki!
     - [Skipping Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-post-scan-analysis)
     - [Updating XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#updating-xsrfprobe)
     - [XSRFProbe Version](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#xsrfprobe-version)
-- [Advanced Usage](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage)
-    - [Configuration Variables](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage#xsrfprobe-configuration-variables)
+- [__Advanced Usage__](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage)
+    - [Environment Configuration Variables](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage#xsrfprobe-configuration-variables)
 
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
 - [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
