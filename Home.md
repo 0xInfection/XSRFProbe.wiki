@@ -44,16 +44,17 @@ Lets get started with the documentation!
         - [Request Tampering and Forging](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#tampering-and-forging-requests)
         - [Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
-### Contributing
+### [Contributing](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
 - [Contributing to XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
     - [Conditions](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#conditions)
     - [New Pull Requests](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#for-new-pull-requests)
     - [Coding Style Tips](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#code-contribution-tips)
 
-### Reporting Bugs
-This is a beta release , and I know ofc that there will be bugs, feel free to voice you concerns via the [issue-tracker](https://github.com/0xinfection/xsrfprobe/issues/) on GitHub. However, if it is a dependency issue, you must state:
-- Whether you've followed the installation steps correctly.
-- Whether you're using Python version 3.x or not. 
-- The Operating System you're running XSRFProbe on.
-- A complete trace output of what the error is.
-issues raised without these infos are likely not to be attended to.
+### [Reporting Bugs](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
+- [Before Submission](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#before-submitting)
+- [How to Submit](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#how-to-submit-bugs)
+    - [Avoiding Duplicates](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#avoid-duplicates)
+    - [Full Description](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#full-description)
+    - [Your Runtime Environment](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#your-environment)
+    - [Reproduction Steps](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#reproduction-steps)
+    - [Potential Cuase/Fix](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#potential-causefix)
