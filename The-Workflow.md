@@ -1,6 +1,4 @@
-__XSRFProbe__ is a toolkit intended to be highly flexible and customisable. Everything the scanner does can be controlled via the [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) configuration file. 
-
-## Understanding the Workflow
+## Understanding how XSRFProbe Works
 XSRFProbe has various checks for detecting whether an endpoint is vulnerable to CSRF attacks.
 
 ### Types of Checks:
