@@ -4,7 +4,7 @@ Welcome to the XSRFProbe wiki!
 > 
 > The wiki is currently under development. Check back later for the complete version. :)
 
-### Getting Started
+### [Getting Started](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started)
 - [Compatibility](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#compatability)
     - [Python Versions](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#python-versions)
     - [Operating Systems](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#operating-systems)
