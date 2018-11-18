@@ -28,6 +28,8 @@ Welcome to the XSRFProbe wiki!
     - [Skipping Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-post-scan-analysis)
     - [Updating XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#updating-xsrfprobe)
     - [XSRFProbe Version](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#xsrfprobe-version)
+- [Advanced Usage](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage)
+    - [Configuration Variables](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage#xsrfprobe-configuration-variables)
 
 ### Contributing
 
