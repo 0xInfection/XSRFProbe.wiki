@@ -34,12 +34,24 @@ Welcome to the XSRFProbe wiki!
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
 - [Understanding how XSRFProbe Works Under the Hood](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
     - [Types of Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#types-of-checks)
-        - Origin Based Forgery Checks
-        - Referer Based Forgery Checks
-        - Anti-CSRF Token Detection
-        - 
+        - [Origin Based Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#origin-based-forgery-checks)
+        - [Referer Based Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#referer-based-forgery-checks)
+        - [Anti-CSRF Token Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#anti-csrf-token-detection)
+        - [Token Strength Calculation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-strength-calculation)
+        - [Token Randomness Calculation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-randomness-calculation)
+        - [Cookie Persistence](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-persistence)
+        - [Cookie Flag Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-flags-checks)
+        - [POST-Based Request Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-based-forgery-checks)
+        - [Request Tampering and Forging](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#tampering-and-forging-requests)
+        - [Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
 ### Contributing
-
+You are most welcome to contribute to XSRFProbe. Raise an [issue](https://github.com/0xinfection/xsrfprobe/issues/new) or start up a pull request!
 
 ### Reporting Bugs
+This is a beta release , and I know ofc that there will be bugs, feel free to voice you concerns via the [issue-tracker](https://github.com/0xinfection/xsrfprobe/issues/) on GitHub. However, if it is a dependency issue, you must state:
+- Whether you've followed the installation steps correctly.
+- Whether you're using Python version 3.x or not. 
+- The Operating System you're running XSRFProbe on.
+- A complete trace output of what the error is.
+issues raised without these infos are likely not to be attended to.
