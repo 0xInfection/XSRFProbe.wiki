@@ -2,6 +2,7 @@ Welcome to the [__XSRFProbe Wiki__](https://github.com/0xinfection/xsrfprobe/wik
 
 <img src="https://i.imgur.com/wh3stZPl.png" alt="xsrf-logo">
 
+Lets get started with the documentation!
 ### [Getting Started](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started)
 - [Compatibility](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#compatability)
     - [Python Versions](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#python-versions)
