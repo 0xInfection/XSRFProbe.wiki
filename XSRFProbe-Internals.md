@@ -65,8 +65,12 @@ Next, XSRFProbe proceeds for tampering and forging special requests for determin
 - First, XSRFProbe tampers the token by index removal, meaning, it removes a character from the Anti-CSRF token, and matches the response content with a normal request's response body.
 - Secondly, it goes for tampering the token string by index replacement, which means it replaces a single character from a specific index and replaces it with another character, so as to keep the token length same and makes the request. Again the usual comparison takes place.
 - And finally, it goes for total removal of the Anti-CSRF token parameter from the POST request and makes the request. This time a comparison takes place between all response contents received and XSRFProbe does the relevant flagging if a vulnerable endpoint is noticed.
-- [__Post-Scan Token Analysis__](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Analysis.py) - And here comes the bonus part, the post-scan token analysis. After all the scanning and detection phases are complete, XSRFProbe now goes for a token analysis of all gathered Anti-CSRF tokens during all requests. This module has 2 functions:
-    - Computing the [Edit Distance](https://en.wikipedia.org/wiki/Edit_distance) of tokens via the Optimal Alignment Distance or the [__Damerau-Levenshtein Algorithm__](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance). If the edit distance ratio calculated is less than half than that of the Anti-CSRF token, this means the Anti-CSRF token isn't quite strong, since only half of the Anti-CSRF token is generated and other half is known (static).
-    - Detecting the pattern of Anti-CSRF Token generation as well as the static part and dynamic part (if any) of the Anti-CSRF tokens.
+
+#### __Post-Scan Token Analysis__
+Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Analysis.py)
+
+And here comes the bonus part, the post-scan token analysis. After all the scanning and detection phases are complete, XSRFProbe now goes for a token analysis of all gathered Anti-CSRF tokens during all requests. This module has 2 functions:
+- Computing the [Edit Distance](https://en.wikipedia.org/wiki/Edit_distance) of tokens via the Optimal Alignment Distance or the [__Damerau-Levenshtein Algorithm__](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance). If the edit distance ratio calculated is less than half than that of the Anti-CSRF token, this means the Anti-CSRF token isn't quite strong, since only half of the Anti-CSRF token is generated and other half is known (static).
+- Detecting the pattern of Anti-CSRF Token generation as well as the static part and dynamic part (if any) of the Anti-CSRF tokens.
 
 So this was all about how XSRFProbe works under the hood. The source code is highly documented and if you like you can go through the [source code](https://github.com/0xInfection/XSRFProbe) to understand some relevant points how this tool works.
