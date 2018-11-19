@@ -30,7 +30,7 @@ XSRFProbe has got multiple checks before declaring any endpoint as vulnerable. I
 Absolutely. There are often sensitive directories on a website which you might not want XSRFProbe to access, just simply stating a comma separated list of the directories via the argument [`--exclude`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#excluding-directories) will do, but you also can head over to the configuration file and edit the [`EXCLUDE_DIRS`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L113) variable as per the syntax of a Python List.
 
 #### During scanning I received a `HTTPError`, what happened?
-It means XSRFProbe has successfully DoS'ed the site, by sending a horde of requests which the site couldn't handle. Ususally the following 2 HTTP Error quotes are encountered:
+It means XSRFProbe has successfully DoS'ed the site, by sending a horde of requests which the site couldn't handle. Usually the following 2 HTTP Error quotes are encountered:
 - 50x (Internal Error)
 - 429 (Too Many Requests)
 
