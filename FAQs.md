@@ -12,7 +12,7 @@ Another scenario where cookies could be useful is when it gives you an elevated 
 XSRFProbe usually uses a single default agent-agent pretending to be a legitimate Windows 10 Chrome browser. Using random user-agents is not recommended since, with each iterating request, if the user-agent changes, it might lead to triggering some security mechanisms which in turn might lead to detection (that we are using some kind of automated scanner) and ultimately to IP blocking.
 
 #### What if I want my own custom headers while making requests?
-It is possible since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of Python dictionary as follows:
+It is possible since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of Python dictionary as follows:
 1. Your header field name should be the key.
 2. The header field value should be assigned to the key.
 
