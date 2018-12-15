@@ -14,7 +14,8 @@ Lets get started with the documentation!
 ### Using XSRFProbe
 - [__General Usage__](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage)
     - [XSRFProbe Arguments List](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#arguments-list)
-    - [Adding the Main Domain](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#the-main-domain)
+    - [Testing a Single Endpoint](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#testing-a-single-endpoint)
+    - [Crawling the Site](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#crawling-the-site)
     - [Adding Cookies for Requests](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies)
     - [Using Custom User-Agent](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#custom-user-agent)
     - [HTTP Request Timeout](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#request-timeout)
@@ -24,6 +25,7 @@ Lets get started with the documentation!
     - [Form Field Character Generation](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#character-generation)
     - [Excluding Out of Scope Directories](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#excluding-directories)
     - [Controlling Verbosity](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#controlling-verbosity)
+    - [Skipping PoC Generation](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-poc-generation) 
     - [Skipping Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-post-scan-analysis)
     - [Updating XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#updating-xsrfprobe)
     - [XSRFProbe Version](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#xsrfprobe-version)
