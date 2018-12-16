@@ -49,6 +49,7 @@ Lets get started with the documentation!
         - [Anti-CSRF Token Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#anti-csrf-token-detection)
         - [Token Strength Calculation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-strength-calculation)
         - [Token Randomness Calculation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-randomness-calculation)
+        - [Token Encoding Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-encoding-detection)
         - [Cookie Persistence](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-persistence)
         - [Cookie Flag Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-flags-checks)
         - [POST-Based Request Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-based-forgery-checks)
