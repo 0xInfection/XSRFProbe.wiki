@@ -3,6 +3,17 @@ XSRFProbe has various checks for detecting whether an endpoint is vulnerable to 
 
 ### Types of Checks:
 Following are the various checks XSRFProbe executes before declaring any endpoint as vulnerable.
+1. Origin Based Request Validation Check
+2. Referer Based Request Validation Check
+3. Anti-CSRF Token Detection in POST Queries
+4. Anti-CSRF Token Strength Detection
+5. Anti-CSRF Token Randomness Calculation
+6. Anti-CSRF Token Encoding Detection
+7. Cookie Persistence Checks
+8. Cross-Site Cookie Validation Checks
+9. POST-Based Request Forgery Detection on Forms
+10. Tampering Requests for Detection Back-End Validation
+11. POST-Scan Token Analysis of all Anti-CSRF Tokens Gathered.
 
 #### __Origin Based Forgery Checks__
 Module: [`Origin.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Origin.py)
@@ -43,7 +54,7 @@ Module: [`Persistence.py`](https://github.com/0xInfection/XSRFProbe/blob/master/
 
 XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got some checks which can detect a persistent cookie by observing the variation of the `Set-Cookie` header under different user-agents. The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
 
-#### __Cookie Flags Checks__
+#### __Cross Site Cookie Validation__
 Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Cookie.py)
 
 Next, XSRFProbe goes about parsing the cookies found for [`SameSite Flags`](https://www.owasp.org/index.php/SameSite). If a Cross-Origin session cookie is found without a [`SameSite Flag`](http://www.sjoerdlangkemper.nl/2016/04/14/preventing-csrf-with-samesite-cookie-attribute/), XSRFProbe declares the endpoint as vulnerable. This is yet another highly crucial step in detecting possible cross site request forgeries and XSRFProbe make three consecutive requests to confirm this vulnerability. 
