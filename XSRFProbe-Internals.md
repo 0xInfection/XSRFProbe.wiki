@@ -31,12 +31,17 @@ Next XSRFProbe now goes for a basic strength check for the Anti-CSRF token (if d
 #### __Token Randomness Calculation__
 Module: [`Entropy.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Entropy.py)
 
-Now, XSRFProbe goes for a token randomness strength check by calculating [Entropy](http://en.wikipedia.org/wiki/Entropy_%28information_theory%29) of the Anti-CSRF token. For this purpose [__Shannon Entropy__](http://bearcave.com/misl/misl_tech/wavelets/compression/shannon.html) is used. As a base standard, a token with entropy above `2.4` is considered strong and unforgable. An entropy lower than that of `2.4`, means the token isn't random enough and can be easily forged via guessing/bruteforcing.
+Now, XSRFProbe goes for a token randomness strength check by calculating [Entropy](http://en.wikipedia.org/wiki/Entropy_%28information_theory%29) of the Anti-CSRF token. For this purpose [__Shannon Entropy__](http://bearcave.com/misl/misl_tech/wavelets/compression/shannon.html) is used. As a base standard, a token with entropy above `2.4` is considered strong and un-forgable. An entropy lower than that of `2.4`, means the token isn't random enough and can be easily forged via guessing/bruteforcing.
+
+#### __Token Encoding Detection__
+Module: [`Encoding.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Encoding.py)
+
+Now that we have the token, its time that we go for checking the token encoding detection. XSRFProbe has a very efficient module which uses regular expressions and it can easily detect almost every string encoding type easily. If XSRFProbe finds a particular token string encoded, it flags the endpoint as vulnerable since, if the token is some sort of encoded string hash, and not some randomly generated token, the application is most probably vulnerable in-spite of presence of CSRF tokens, since many tokens can probably be decrypted and a specific sequence of token generation can be predicted.
 
 #### __Cookie Persistence__
 Module: [`Persistence.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Persistence.py)
 
-XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got some checks which can detect a persistent cookie by observing the variation of the `Set-Cookie` header under different user-agents. The module works efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
+XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got some checks which can detect a persistent cookie by observing the variation of the `Set-Cookie` header under different user-agents. The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
 
 #### __Cookie Flags Checks__
 Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Cookie.py)
@@ -54,9 +59,8 @@ Module: [`CheckPOST.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe
 XSRFProbe gathers all forms it finds in every pages it crawls and stores them. Now, it makes requests pretending to be __3 different users submitting the same form__, for determining an end-point as vulnerable.
 - First, it makes a normal request and submits the form as User 1, check if a Anti-CSRF token is present in the request, and then takes note of the response content.
 - Second, it makes another request and submits the same form as User 2, checking for any Anti-CSRF Token presence in request, and takes note of response content and similarly makes a third request.
-- Next it compares the response content via [__Radcliff-Obershelp Algorithm__](https://xlinux.nist.gov/dads/HTML/ratcliffObershelp.html) and determines the no of differences between response lengths.
+- Next it compares the response content via [__Radcliff-Obershelp Algorithm__](http://wstoop.co.za/ratcliff.php) and determines the number of differences between response lengths.
 - If XSRFProbe notices considerable response differences via the algorithm, it flags the endpoint as vulnerable to POST-Based Request Forgery attack.
-> __NOTE:__ The forms generated are as per input values of [2 standard forms](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/core/forms.py).
 
 #### __Tampering and Forging Requests__
 Module: [`Tamper.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Tamper.py)
