@@ -121,7 +121,7 @@ Option: `--max-chars` | Default: `6`
 
 This option enables you to supply the length of form submission string values which you might want XSRFProbe to submit whenever a form is found.
 ```
-python xsrfprobe.py -u http://example.com/testcsrf.php --headers "Accept=text/php, DNT=1"
+python xsrfprobe.py -u http://example.com/testcsrf.php --max-chars 10
 ```
 > __NOTE:__
 > The length of the form submissions are crucial. For more info on controlling charter generation, see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-is-the-buzz-about-form-field-generation).
