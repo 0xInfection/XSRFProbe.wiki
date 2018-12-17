@@ -1,20 +1,20 @@
-## Important FAQs
+****## Important FAQs
 #### Why should I supply cookies?
 XSRFProbe has got 2 modules for checking 
 - Cookie Persistence
 - SameSite Cookie Flags
 
-both of which are crucial to a successful CSRF attack. For a basic and a successful CSRF attack, an attacker needs to get the user's session tokens or trick the user into doing something unsavoury that will generate a Cross-Origin request and make changes using the session cookie of the victim. In addition the site you're scanning, it should provide the user with long duration session tokens explicitly. So for full assessment of a website, a cookie (preferably a session cookie) is required and is a must. 
+both of which are crucial to a successful CSRF attack. For a basic and a successful CSRF attack, an attacker needs to get the user's session tokens or trick the user into doing something unsavoury that will generate a Cross-Origin request and make changes using the session cookie of the victim. In addition, the site which you're scanning should provide the user with long duration session tokens explicitly. So for full assessment of a website, a cookie (preferably a session cookie) is required and is a must. So it is recommended, that for a thorough assessment of the attack scenario, you should supply a valid session cookie.
 
 Another scenario where cookies could be useful is when it gives you an elevated privilege on the site. This is useful for sites where unless you login, you really can't do much (eg. Social Networking sites, e-commerce sites, etc). 
 
 #### Why is using random-user-agents not recommended?
-XSRFProbe usually uses a single default agent-agent pretending to be a legitimate Windows 10 Chrome browser. Using random user-agents is not recommended since, with each iterating request, if the user-agent changes, it might lead to triggering some security mechanisms which in turn might lead to detection (that we are using some kind of automated scanner) and ultimately to IP blocking.
+XSRFProbe usually uses a single [default agent-agent](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L28) pretending to be a legitimate Windows 10 Chrome browser. Using random user-agents is not recommended since, with each iterating request, if the user-agent changes, it might lead to triggering some security mechanisms which in turn might lead to detection (that you are using some kind of automated scanner) and might ultimately lead to IP blocking.
 
 #### What if I want my own custom headers while making requests?
-It is possible since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of Python dictionary as follows:
+It is possible since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
 1. Your header field name should be the key.
-2. The header field value should be assigned to the key.
+2. A field value should be assigned to the key.
 
 For example, if you want to assign the `Max-Forwards` header field with a value of 10, and cache content, you'll do something like this.
 ```
