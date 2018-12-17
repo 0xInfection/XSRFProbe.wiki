@@ -148,10 +148,20 @@ python xsrfprobe.py -u http://example.com/testcsrf.php --quiet
 ### Skip PoC Generation
 Option: `--skip-poc`
 
-This option enables you to skip the poc generation of POST-Based CSRF vulnerable forms.
+This option enables you to skip the PoC form generation of POST-Based CSRF vulnerable forms.
 ```
 python xsrfprobe.py -u http://example.com/testcsrf.php --skip-poc
 ```
+### Specifying Output Directory
+Option: `-o` or `--output` | Default: `Default Directory`
+
+This option enables you to specify the output directory where all logs and stuff will be stored. After a successful scan completion, mainly 5 logs are generated:
+- `vulnerabilities.log` - Log file where all vulnerabilities will be stored.
+- `errored.log` - Log file where all errors encountered will be stored.
+- `internal-links.log` - Log file where all links found and crawled will be stored.
+- `forms-tested.log` - Log file where all forms tested will be stored.
+- `tokens.log` - Log file where all Anti-CSRF tokens are stored (if any).
+Apart from these, if XSRFProbe finds any form vulnerable to POST-Based CSRF, it will generate a PoC form which will be stored there too (unless the `--skip-poc` argument is not supplied).
 
 ### Skip Post-Scan Analysis
 Option: `--skip-analysis`
