@@ -27,6 +27,7 @@ Lets get started with the documentation!
     - [Controlling Verbosity](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#controlling-verbosity)
     - [Skipping PoC Generation](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-poc-generation) 
     - [Skipping Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-post-scan-analysis)
+    - [Specifying Output Directory](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#specifying-output-directory)
     - [Updating XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#updating-xsrfprobe)
     - [XSRFProbe Version](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#xsrfprobe-version)
 - [__Advanced Usage__](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage)
