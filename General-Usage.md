@@ -145,10 +145,10 @@ python xsrfprobe.py -u http://example.com/testcsrf.php --quiet
 ```
 > __NOTE:__
 > Using this option significantly decreases the output, and xsrfprobe will only report to the terminal only if some significant vulnerability is found. You will also not know what going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
-### Skip PoC Generation
+### Skipping Proof of Concept Generation
 Option: `--skip-poc`
 
-This option enables you to skip the PoC form generation of POST-Based CSRF vulnerable forms.
+This option enables you to skip the Proof of Concept form generation of POST-Based CSRF vulnerable forms.
 ```
 python xsrfprobe.py -u http://example.com/testcsrf.php --skip-poc
 ```
