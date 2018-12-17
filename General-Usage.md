@@ -144,7 +144,8 @@ It is possible to control XSRFProbe's verbose output using `-q/--quiet` option a
 python xsrfprobe.py -u http://example.com/testcsrf.php --quiet
 ```
 > __NOTE:__
-> Using this option significantly decreases the output, and xsrfprobe will only report to the terminal only if some significant vulnerability is found. You will also not know what going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
+>
+> Using this option is __NOT RECOMMENDED__ as it significantly decreases the output, and XSRFProbe will only report to the terminal only if some significant vulnerability is found. You will also not know what going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
 ### Skipping Proof of Concept Generation
 Option: `--skip-poc`
 
