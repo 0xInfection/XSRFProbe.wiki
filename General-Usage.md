@@ -114,7 +114,7 @@ This option enables you to make requests using random user-agents for different 
 python xsrfprobe.py -u http://example.com/testcsrf.php --random-agent
 ```
 > __NOTE:__
-> Using this argument is not recommended. For more info on when you should and why you shouldn't use,  see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
+> Using this argument is not recommended. For more info on when you should and why you shouldn't use,  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
 
 ### Character Generation
 Option: `--max-chars` | Default: `6`
@@ -124,7 +124,7 @@ This option enables you to supply the length of form submission string values wh
 python xsrfprobe.py -u http://example.com/testcsrf.php --headers "Accept=text/php, DNT=1"
 ```
 > __NOTE:__
-> The length of the form submissions are crucial. For more info on controlling charter generation, see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
+> The length of the form submissions are crucial. For more info on controlling charter generation, see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-is-the-buzz-about-form-field-generation).
 
 ### Excluding Directories
 Option: `--exclude`
