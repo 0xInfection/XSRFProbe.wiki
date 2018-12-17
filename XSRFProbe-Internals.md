@@ -3,17 +3,17 @@ XSRFProbe has various checks for detecting whether an endpoint is vulnerable to 
 
 ### Types of Checks:
 Following are the various checks XSRFProbe executes before declaring any endpoint as vulnerable.
-1. Origin Based Request Validation Check
-2. Referer Based Request Validation Check
-3. Anti-CSRF Token Detection in POST Queries
-4. Anti-CSRF Token Strength Detection
-5. Anti-CSRF Token Randomness Calculation
-6. Anti-CSRF Token Encoding Detection
-7. Cookie Persistence Checks
-8. Cross-Site Cookie Validation Checks
-9. POST-Based Request Forgery Detection on Forms
-10. Tampering Requests for Detection Back-End Validation
-11. POST-Scan Token Analysis of all Anti-CSRF Tokens Gathered.
+1. [Origin Based Request Validation Check](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#origin-based-forgery-checks)
+2. [Referer Based Request Validation Check](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#referer-based-forgery-checks)
+3. [Anti-CSRF Token Detection in POST Queries](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#anti-csrf-token-detection)
+4. [Anti-CSRF Token Strength Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-strength-calculation)
+5. [Anti-CSRF Token Randomness Calculation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-randomness-calculation)
+6. [Anti-CSRF Token Encoding Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-encoding-detection)
+7. [Session Cookie Persistence Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-persistence)
+8. [Cross-Site Cookie Validation Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cross-site-cookie-validation)
+9. [POST-Based Request Forgery Detection on Forms](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-based-forgery-checks)
+10. [Tampering Requests for Detection Back-End Validation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#tampering-and-forging-requests)
+11. [POST-Scan Token Analysis of all Anti-CSRF Tokens Gathered](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
 #### __Origin Based Forgery Checks__
 Module: [`Origin.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Origin.py)
