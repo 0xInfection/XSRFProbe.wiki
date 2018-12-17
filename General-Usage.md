@@ -71,7 +71,7 @@ __WARNING:__ XSRFProbe generates considerable about of requests against the targ
 ### Adding Cookies
 Option: `-c` or `--cookies`
 
-This option helps you to supply a comma separated list of external custom cookies which will be used during all requests. See [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage) for more info on why you should use cookies.
+This option helps you to supply a comma separated list of external custom cookies which will be used during all requests. See [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-should-i-supply-cookies) for more info on why you should supply cookies.
 ```
 python3 xsrfprobe.py -u http://example.com/testcsrf.php -c "SESSION_ID=i837c5n83u4e84cry9e4, _gid=jdhfbuysfcefjbhiiwer"
 ```
