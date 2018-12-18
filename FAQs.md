@@ -51,6 +51,6 @@ It means XSRFProbe has successfully DoS'ed the site, by sending a horde of reque
 - [HTTP 429 (Too Many Requests)](https://tools.ietf.org/html/rfc6585#section-4) - Temporary ban on for making too many requests within short time. Using [`--random-agent`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#using-random-user-agents) will help you avoid this error.
 
 #### I am getting `VULNERABLE` in various endpoints, but they're not. Why?
-This is a beta release of XSRFProbe v2 and it is quite possible for this tool to give out some false positive, although significant efforts have been made to eliminate False Positives. However, no False Negatives are produced.
+It is quite possible for this tool (though extremely rare) to give out some false positive, although significant efforts have been made to eliminate False Positives. However, no False Negatives are produced.
 
 Keep a watch on this repository for further development.
