@@ -4,7 +4,7 @@ usage: python3 xsrfprobe.py [-h] [-u URL] [-c COOKIE] [-o OUTPUT] [-d DELAY]
                             [-q] [-v] [--user-agent USER_AGENT]
                             [--headers HEADERS] [--exclude EXCLUDE]
                             [--timeout TIMEOUT] [--max-chars MAXCHARS]
-                            [--crawl] [--skip-analysis] [--skip-poc]
+                            [--crawl] [--no-analysis] [--skip-poc] [--display]
                             [--update] [--random-agent] [--version]
 Required Arguments:
   -u URL, --url URL     Main URL to test
@@ -37,17 +37,19 @@ Optional Arguments:
                         won't be scanned. For example: `--exclude somepage/,
                         sensitive-dir/, pleasedontscan/`
   --timeout TIMEOUT     HTTP request timeout value in seconds. The entered
-                        value must be in floating point decimal. Example:
-                        ``--timeout 10.0``
+                        value may be either in floating point decimal or an
+                        integer. Example: ``--timeout 10.0``
   --max-chars MAXCHARS  Maximum allowed character length for the custom token
                         value to be generated. For example: `--max-chars 5`.
                         Default value is 6.
   --crawl               Crawl the whole site and simultaneously test all
                         discovered endpoints for CSRF.
-  --skip-analysis       Skip the Post-Scan Analysis of Tokens which were
+  --no-analysis         Skip the Post-Scan Analysis of Tokens which were
                         gathered during requests
   --skip-poc            Skip the PoC Form Generation of POST-Based Cross Site
                         Request Forgeries.
+  --display             Print out response headers of requests while making
+                        requests.
   --update              Update XSRFProbe to latest version on GitHub via git.
   --random-agent        Use random user-agents for making requests.
   --version             Display the version of XSRFProbe and exit.
@@ -55,14 +57,14 @@ Optional Arguments:
 ### Testing A Single Endpoint
 Option: `-u` or `--url`
 
-The main URL of the site you want to scan.
+The main URL of the site you want to scan. This might be either a URL endpoint or the first level domain itself.
 ```
 python xsrfprobe.py -u http://example.com/testcsrf.php
 ```
 ### Crawling The Site
 Option: `--crawl`
 
-This option allows you to use XSRFProbe's built-in crawler to dynamically discover and test all endpoints which are crawled.
+This option allows you to use XSRFProbe's built-in crawler to dynamically discover and simultaneously test all endpoints which are crawled.
 ```
 python xsrfprobe.py -u http://example.com --crawl
 ```
@@ -92,7 +94,7 @@ python xsrfprobe.py -u http://example.com/testcsrf.php --timeout 10
 ### Request Delay
 Option: `-d` or `--delay` | Default: `0 seconds`
 
-By using this option, it is possible to specify a number of seconds to hold between each HTTP(S) request. The valid value is an `int`, for instance if you want to set the delay value to 2 seconds, you might use:
+By using this option, it is possible to specify a number of seconds to hold between each request. The value specified should either be an integer or a floating point decimal.
 ```
 python xsrfprobe.py -u http://example.com/testcsrf.php -d 2
 ```
@@ -104,7 +106,7 @@ This option enables you to supply a comma separated list of custom headers which
 python xsrfprobe.py -u http://example.com/testcsrf.php --headers "Accept=text/php, DNT=1"
 ```
 > __NOTE:__
-> The additional headers which you'll supply will be appended to a list of default headers. For more info on controlling headers, see [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage/).
+> The additional headers which you'll supply will be appended to a list of default headers. For more info on controlling headers, see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-if-i-want-my-own-custom-headers-while-making-requests).
 
 ### Using Random User-Agents
 Option: `--random-agent` 
@@ -114,27 +116,26 @@ This option enables you to make requests using random user-agents for different 
 python xsrfprobe.py -u http://example.com/testcsrf.php --random-agent
 ```
 > __NOTE:__
-> Using this argument is not recommended. For more info on when you should and why you shouldn't use,  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
+> Using this argument is __NOT RECOMMENDED__ if you're supplying a cookie using the `--cookie` argument. For more info on when you should and why you shouldn't use,  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
 
 ### Character Generation
 Option: `--max-chars` | Default: `6`
 
-This option enables you to supply the length of form submission string values which you might want XSRFProbe to submit whenever a form is found.
+This option enables you to supply the character length of form submission string values which you might want XSRFProbe to submit whenever a form is found.
 ```
 python xsrfprobe.py -u http://example.com/testcsrf.php --max-chars 10
 ```
 > __NOTE:__
-> The length of the form submissions are crucial. For more info on controlling charter generation, see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-is-the-buzz-about-form-field-generation).
+> The length of the string being submitted in forms are crucial. For more info on controlling charter generation, see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-is-the-buzz-about-form-field-generation).
 
 ### Excluding Directories
 Option: `--exclude`
 
-This option enables you to supply a comma separated list of directories which are out of scope and will not be scanned. See [advanced usage](https://github.com/0xinfection/xsrfprobe/wiki/Advanced-Usage) for more info.
-
+This option enables you to supply a comma separated list of directories which are out of scope and will not be scanned.
 ```
 python3 xsrfprobe.py -u http://example.com --crawl --exclude "sensitive_dir/, dontscanme/"
 ```
-__NOTE:__ The `--crawl` option is a must to supply with `--exclude` argument.
+> __NOTE:__ The `--crawl` option is a must to supply with `--exclude` argument. If you're testing a single endpoint then supplying this option doesn't hold valid.
 
 ### Controlling Verbosity
 Option: `-q` or `--quiet`
@@ -145,7 +146,8 @@ python xsrfprobe.py -u http://example.com/testcsrf.php --quiet
 ```
 > __NOTE:__
 >
-> Using this option is __NOT RECOMMENDED__ as it significantly decreases the output, and XSRFProbe will only report to the terminal only if some significant vulnerability is found. You will also not know what going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
+> Using this option is __NOT RECOMMENDED__ as it significantly decreases the output, and XSRFProbe will only report to the terminal only if some significant vulnerability is found. This option was originally developed for development purposes where one needs to avoid heavy logs when it comes to CIs. However you also might want to supply this option if you do not want to know what's going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
+
 ### Skipping Proof of Concept Generation
 Option: `--skip-poc`
 
@@ -156,8 +158,9 @@ python xsrfprobe.py -u http://example.com/testcsrf.php --skip-poc
 ### Specifying Output Directory
 Option: `-o` or `--output` | Default: `Default Directory`
 
-This option enables you to specify the output directory where all logs and stuff will be stored. After a successful scan completion, mainly 5 logs are generated:
+This option enables you to specify the output directory where all logs and stuff will be stored. After a successful scan completion, mainly 6 logs are generated:
 - `vulnerabilities.log` - Log file where all vulnerabilities will be stored.
+- `strengths.log` - Log file where all strengths of the web-app are stored.
 - `errored.log` - Log file where all errors encountered will be stored.
 - `internal-links.log` - Log file where all links found and crawled will be stored.
 - `forms-tested.log` - Log file where all forms tested will be stored.
@@ -165,12 +168,20 @@ This option enables you to specify the output directory where all logs and stuff
 Apart from these, if XSRFProbe finds any form vulnerable to POST-Based CSRF, it will generate a PoC form which will be stored there too (unless the `--skip-poc` argument is not supplied).
 
 ### Skip Post-Scan Analysis
-Option: `--skip-analysis`
+Option: `--no-analysis`
 
 This option enables you to skip the post-scan analysis of tokens which were gathered during various requests.
 ```
-python xsrfprobe.py -u http://example.com/testcsrf.php --skip-analysis
+python xsrfprobe.py -u http://example.com/testcsrf.php --no-analysis
 ```
+### Displaying Headers
+Option: `--display`
+
+Often you might want to view the response header sent from an application during requests. This option empowers you to view headers sent by the web-application during all requests.
+```
+python xsrfprobe.py -u http://example.com/testcsrf.php --display
+```
+
 ### Updating XSRFProbe
 Option: `--update`
 
