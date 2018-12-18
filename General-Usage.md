@@ -116,7 +116,7 @@ This option enables you to make requests using random user-agents for different 
 python xsrfprobe.py -u http://example.com/testcsrf.php --random-agent
 ```
 > __NOTE:__
-> Using this argument is __NOT RECOMMENDED__ if you're supplying a cookie using the `--cookie` argument. For more info on when you should and why you shouldn't use,  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
+> Using this argument is __NOT RECOMMENDED__ if you're supplying a cookie using the `--cookie` argument. For more info on [when you should]()https://github.com/0xInfection/XSRFProbe/wiki/FAQs#during-scanning-i-received-a-httperror-what-happened and [when and why you shouldn't use](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended),  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
 
 ### Character Generation
 Option: `--max-chars` | Default: `6`
