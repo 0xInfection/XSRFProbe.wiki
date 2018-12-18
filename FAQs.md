@@ -47,8 +47,8 @@ EXCLUDE_DIRS = ['dontscanme/', 'sensitive/', 'notraffic',]
 
 #### During scanning I received a `HTTPError`, what happened?
 It means XSRFProbe has successfully DoS'ed the site, by sending a horde of requests which the site couldn't handle. Usually the following 2 HTTP Error codes are encountered:
-- HTTP 503 (Service Unavailable) - XSRFProbe most probably DoS'ed the site, hence the Internal Error.
-- HTTP 429 (Too Many Requests) - Temporary ban on for making too many requests within short time. Using [`--random-agent`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#using-random-user-agents) will help you avoid this error.
+- [HTTP 503 (Service Unavailable)](https://tools.ietf.org/html/rfc7231#section-6.6.4) - XSRFProbe most probably DoS'ed the site, hence the Internal Error.
+- [HTTP 429 (Too Many Requests)](https://tools.ietf.org/html/rfc6585#section-4) - Temporary ban on for making too many requests within short time. Using [`--random-agent`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#using-random-user-agents) will help you avoid this error.
 
 #### I am getting `VULNERABLE` in various endpoints, but they're not. Why?
 This is a beta release of XSRFProbe v2 and it is quite possible for this tool to give out some false positive, although significant efforts have been made to eliminate False Positives. However, no False Negatives are produced.
