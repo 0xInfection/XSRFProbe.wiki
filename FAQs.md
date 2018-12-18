@@ -35,15 +35,20 @@ HEADER_VALUES = {
             )
 ```
 #### What is the buzz about form field generation?
-XSRFProbe has got multiple checks before declaring any endpoint as vulnerable. If a form is found, it will make requests and submit the form at least three times for checking basic POST-Based Request Forgery (See [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals) for more info). So as you can understand, the more the form field string generation length, the more stress it causes to the site. So choosing the string token wisely is crucial.
+XSRFProbe has got multiple checks before declaring any endpoint as vulnerable. If a form is found, it will make requests and submit the form at least three times for checking basic POST-Based Request Forgery (See [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals) for more info). 
+
+So as you can understand, the more the form field string generation length, the more stress it causes to the site. So choosing the string length for form filling wisely is crucial.
 
 #### I have some directories which I don't want to scan, is it possible?
 Absolutely. There are often sensitive directories on a website which you might not want XSRFProbe to access, just simply stating a comma separated list of the directories via the argument [`--exclude`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#excluding-directories) will do, but you also can head over to the configuration file and edit the [`EXCLUDE_DIRS`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L113) variable as per the syntax of a Python List.
+```
+EXCLUDE_DIRS = ['dontscanme/', 'sensitive/', 'notraffic',] 
+```
 
 #### During scanning I received a `HTTPError`, what happened?
-It means XSRFProbe has successfully DoS'ed the site, by sending a horde of requests which the site couldn't handle. Usually the following 2 HTTP Error quotes are encountered:
-- HTTP 50x (Internal Error)
-- HTTP 429 (Too Many Requests)
+It means XSRFProbe has successfully DoS'ed the site, by sending a horde of requests which the site couldn't handle. Usually the following 2 HTTP Error codes are encountered:
+- HTTP 503 (Service Unavailable) - XSRFProbe most probably DoS'ed the site, hence the Internal Error.
+- HTTP 429 (Too Many Requests) - Temporary ban on for making too many requests within short time. Using [`--random-agent`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#using-random-user-agents) will help you avoid this error.
 
 #### I am getting `VULNERABLE` in various endpoints, but they're not. Why?
 This is a beta release of XSRFProbe v2 and it is quite possible for this tool to give out some false positive, although significant efforts have been made to eliminate False Positives. However, no False Negatives are produced.
