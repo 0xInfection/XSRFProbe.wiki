@@ -12,7 +12,18 @@ Another scenario where cookies could be useful is when it gives you an elevated 
 XSRFProbe usually uses a single [default agent-agent](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L28) pretending to be a legitimate Windows 10 Chrome browser. Using random user-agents is not recommended since, with each iterating request, if the user-agent changes, it might lead to triggering some security mechanisms which in turn might lead to detection (that you are using some kind of automated scanner) and might ultimately lead to IP blocking.
 
 #### What if I want my own custom headers while making requests?
-It is possible since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
+You can of course set additional headers to the basic existing set of headers using the [`--headers`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#custom-http-headers) argument. XSRFProbe is equipped with a default set of headers to accurately impersonate a standard browser:
+```
+{
+    'User-Agent'        : 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0; .NET CLR 2.0.50727)',
+    'Accept'            : 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'Accept-Language'   : 'en-US,en;q=0.5',
+    'Accept-Encoding'   : 'gzip',
+    'DNT'               : '1',
+    'Connection'        : 'close'
+}
+```
+However it is also possible to use a whole new complete set of headers since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
 1. Your header field name should be the key.
 2. A field value should be assigned to the key.
 
@@ -31,10 +42,10 @@ Absolutely. There are often sensitive directories on a website which you might n
 
 #### During scanning I received a `HTTPError`, what happened?
 It means XSRFProbe has successfully DoS'ed the site, by sending a horde of requests which the site couldn't handle. Usually the following 2 HTTP Error quotes are encountered:
-- 50x (Internal Error)
-- 429 (Too Many Requests)
+- HTTP 50x (Internal Error)
+- HTTP 429 (Too Many Requests)
 
 #### I am getting `VULNERABLE` in various endpoints, but they're not. Why?
 This is a beta release of XSRFProbe v2 and it is quite possible for this tool to give out some false positive, although significant efforts have been made to eliminate False Positives. However, no False Negatives are produced.
 
-Keep a watch on this repo for further development.
+Keep a watch on this repository for further development.
