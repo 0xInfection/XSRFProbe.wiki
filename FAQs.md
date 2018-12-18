@@ -1,4 +1,4 @@
-****## Important FAQs
+## Important FAQs
 #### Why should I supply cookies?
 XSRFProbe has got 2 modules for checking 
 - Cookie Persistence
