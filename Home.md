@@ -28,6 +28,7 @@ Lets get started with the documentation!
     - [Skipping PoC Generation](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-poc-generation) 
     - [Skipping Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#skip-post-scan-analysis)
     - [Specifying Output Directory](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#specifying-output-directory)
+    - [Generating Malicious Forms](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-forms)
     - [Updating XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#updating-xsrfprobe)
     - [XSRFProbe Version](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#xsrfprobe-version)
 - [__Advanced Usage__](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage)
@@ -41,6 +42,7 @@ Lets get started with the documentation!
 - [I have some directories which I don't want to scan, is it possible?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-have-some-directories-which-i-dont-want-to-scan-is-it-possible)
 - [During scanning I received a `HTTPError`, what happened?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#during-scanning-i-received-a-httperror-what-happened)
 - [I am getting `VULNERABLE` in various endpoints, but they're not. Why?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-am-getting-vulnerable-in-various-endpoints-but-theyre-not-why)
+- [Why there are different color codes?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-there-are-different-color-codes)
 
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
 - [The Generalised Workflow](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
