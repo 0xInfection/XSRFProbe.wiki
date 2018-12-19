@@ -70,7 +70,7 @@ Module: [`CheckPOST.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe
 XSRFProbe gathers all forms it finds in every pages it crawls and stores them. Now, it makes requests pretending to be __3 different users submitting the same form__, for determining an end-point as vulnerable.
 - First, it makes a normal request and submits the form as User 1, check if a Anti-CSRF token is present in the request, and then takes note of the response content.
 - Second, it makes another request and submits the same form as User 2, checking for any Anti-CSRF Token presence in request, and takes note of response content and similarly makes a third request.
-- Next it compares the response content via [__Radcliff-Obershelp Algorithm__](http://wstoop.co.za/ratcliff.php) and determines the number of differences between response lengths.
+- Next it compares the response content via [__Ratcliff-Obershelp Algorithm__](http://wstoop.co.za/ratcliff.php) and determines the number of differences between response lengths.
 - If XSRFProbe notices considerable response differences via the algorithm, it flags the endpoint as vulnerable to POST-Based Request Forgery attack.
 
 #### __Tampering and Forging Requests__
