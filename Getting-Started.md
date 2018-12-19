@@ -15,7 +15,6 @@ XSRFProbe needs some libraries to run efficiently. Apart from in-built libraries
 
 Following are the dependencies that XSRFProbe engine requires: 
 - [requests](https://pypi.org/project/requests/)
-- [lxml](https://pypi.org/project/lxml/)
 - [bs4](https://pypi.org/project/bs4/)
 - [stringdist](https://pypi.org/project/stringdist/)
 - [tld](https://pypi.org/project/tld/)
