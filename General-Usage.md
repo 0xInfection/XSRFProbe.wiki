@@ -4,8 +4,9 @@ usage: python3 xsrfprobe.py [-h] [-u URL] [-c COOKIE] [-o OUTPUT] [-d DELAY]
                             [-q] [-v] [--user-agent USER_AGENT]
                             [--headers HEADERS] [--exclude EXCLUDE]
                             [--timeout TIMEOUT] [--max-chars MAXCHARS]
-                            [--crawl] [--no-analysis] [--skip-poc] [--display]
-                            [--update] [--random-agent] [--version]
+                            [--crawl] [--no-analysis] [--malicious]
+                            [--skip-poc] [--display] [--update]
+                            [--random-agent] [--version]
 Required Arguments:
   -u URL, --url URL     Main URL to test
 Optional Arguments:
@@ -46,6 +47,8 @@ Optional Arguments:
                         discovered endpoints for CSRF.
   --no-analysis         Skip the Post-Scan Analysis of Tokens which were
                         gathered during requests
+  --malicious           Generate a malicious CSRF Form which can be used in
+                        real-world exploits.
   --skip-poc            Skip the PoC Form Generation of POST-Based Cross Site
                         Request Forgeries.
   --display             Print out response headers of requests while making
@@ -116,7 +119,7 @@ This option enables you to make requests using random user-agents for different 
 python xsrfprobe.py -u http://example.com/testcsrf.php --random-agent
 ```
 > __NOTE:__
-> Using this argument is __NOT RECOMMENDED__ if you're supplying a cookie using the `--cookie` argument. For more info on [when you should]()https://github.com/0xInfection/XSRFProbe/wiki/FAQs#during-scanning-i-received-a-httperror-what-happened and [when and why you shouldn't use](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended),  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
+> Using this argument is __NOT RECOMMENDED__ if you're supplying a cookie using the `--cookie` argument. For more info on [when you should](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#during-scanning-i-received-a-httperror-what-happened) and [when and why you shouldn't use](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended),  see [advanced usage](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended).
 
 ### Character Generation
 Option: `--max-chars` | Default: `6`
