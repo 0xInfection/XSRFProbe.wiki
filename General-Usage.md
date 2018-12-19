@@ -148,6 +148,15 @@ python xsrfprobe.py -u http://example.com/testcsrf.php --quiet
 >
 > Using this option is __NOT RECOMMENDED__ as it significantly decreases the output, and XSRFProbe will only report to the terminal only if some significant vulnerability is found. This option was originally developed for development purposes where one needs to avoid heavy logs when it comes to CIs. However you also might want to supply this option if you do not want to know what's going on under the hood. This option is turned `off` by default, so you'll have to explicitly set this option for a quiet output.
 
+### Generating Malicious PoC Forms
+Option: `--malicious`
+
+This option enables you to instruct XSRFProbe to craft malicious CSRF forms which can be used in real world exploitations.
+```
+python xsrfprobe.py -u http://example.com/testcsrf.php --malicious
+```
+> __NOTE:__ The `--skip-poc` argument should not supplied with this switch, or the form itself will never be generated.
+
 ### Skipping Proof of Concept Generation
 Option: `--skip-poc`
 
