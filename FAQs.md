@@ -1,10 +1,10 @@
 ## Some Important FAQs
 #### Why should I supply cookies?
-XSRFProbe has got 2 modules for checking 
+XSRFProbe has got 2 modules for checking: 
 - Cookie Persistence
-- SameSite Cookie Flags
+- Cross-Origin Cookie Validation
 
-both of which are crucial to a successful CSRF attack. For a basic and a successful CSRF attack, an attacker needs to get the user's session tokens or trick the user into doing something unsavoury that will generate a Cross-Origin request and make changes using the session cookie of the victim. In addition, the site which you're scanning should provide the user with long duration session tokens explicitly. So for full assessment of a website, a cookie (preferably a session cookie) is required and is a must. So it is recommended, that for a thorough assessment of the attack scenario, you should supply a valid session cookie.
+both of which are crucial to a successful CSRF attack. For a basic and a successful CSRF attack, an attacker needs to get the user's session tokens or trick the user into doing something unsavoury that will generate a Cross-Origin request and make changes using the session of the victim provided that the site which you're scanning should provide the user with long duration session tokens explicitly. So it is recommended, that for a thorough assessment of the attack scenario, you should supply a valid cookie (preferably a session cookie).
 
 Another scenario where cookies could be useful is when it gives you an elevated privilege on the site. This is useful for sites where unless you login, you really can't do much (eg. Social Networking sites, e-commerce sites, etc). 
 
