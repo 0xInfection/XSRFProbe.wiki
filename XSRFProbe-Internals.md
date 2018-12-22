@@ -45,17 +45,19 @@ Module: [`Entropy.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modu
 Next, XSRFProbe goes for a token randomness check by calculating [Entropy](http://en.wikipedia.org/wiki/Entropy_%28information_theory%29) of the Anti-CSRF token.
 > For a particular web application to be attack proof, all Anti-CSRF tokens must be of high Entropy (highly random), so that specific pattern of token generation isn't detected.
 
-For this purpose [__Shannon Entropy__](http://bearcave.com/misl/misl_tech/wavelets/compression/shannon.html) is used. As a base standard, a token with entropy above `2.4` is considered strong and un-forgable. An entropy lower than that of `2.4`, isn't random enough and can be easily forged via guessing/bruteforcing.
+For this purpose [__Shannon Entropy__](http://bearcave.com/misl/misl_tech/wavelets/compression/shannon.html) is used. As a base standard, a token with entropy above `2.4` is considered strong and un-forgable. An entropy lower than that of `2.4`, isn't considered random enough and can be easily forged via guessing/bruteforcing.
 
 #### __Token Encoding Detection__
 Module: [`Encoding.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Encoding.py)
 
-Now that we have the token, its time that we go for checking the token encoding detection. XSRFProbe has a very efficient module which uses regular expressions and it can easily detect almost every string encoding type easily. If XSRFProbe finds a particular token string encoded, it flags the endpoint as vulnerable. If the token is some sort of encoded string hash, and not some randomly generated token, the application is most probably vulnerable in-spite of presence of CSRF tokens, since many tokens can probably be decrypted and a specific sequence of token generation can be predicted.
+Now that we have the token, its time XSRFProbe goes for checking whether or not the token is string encoded. XSRFProbe has a very efficient module which uses regular expressions and it can easily detect almost every string encoding type easily. If XSRFProbe finds a particular token string encoded, it flags the endpoint as vulnerable. 
+> If the token is some sort of encoded string hash, and not some randomly generated token, the application is most probably vulnerable in-spite of presence of CSRF tokens, since many tokens can probably be decrypted and a specific sequence of token generation can be predicted.
 
 #### __Cookie Persistence__
 Module: [`Persistence.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Persistence.py)
 
-XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got some checks which can detect a persistent cookie by observing the variation of the `Set-Cookie` header under different user-agents. The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
+XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got some checks which can detect a persistent cookie by observing the variation of the `Set-Cookie` header under different user-agents.
+> The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
 
 #### __Cross Site Cookie Validation__
 Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Cookie.py)
