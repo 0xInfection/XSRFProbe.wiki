@@ -93,7 +93,7 @@ This time too a comparison takes place between all response contents received an
 #### __Post-Scan Token Analysis__
 Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Analysis.py)
 
-And here comes the bonus part, the post-scan token analysis. After all the scanning and detection phases are complete, XSRFProbe now analyses of all gathered Anti-CSRF tokens during all requests. This module has 2 functions:
+And here comes the bonus part, the post-scan token analysis. After all the scanning and detection phases are complete, XSRFProbe now analyses the Anti-CSRF tokens gathered during all requests. This module has 2 functions:
 - Computing the [Edit Distance](https://en.wikipedia.org/wiki/Edit_distance) of tokens via the Optimal Alignment Distance Algorithm or the [__Damerau-Levenshtein Algorithm__](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance). If the edit distance ratio calculated is less than half than half the length of the Anti-CSRF token, this means the Anti-CSRF token isn't quite strong, since only half of the Anti-CSRF token is generated (dynamic) and other half is known (static).
 - Detecting the pattern of Anti-CSRF Token generation as well as the static part and dynamic part (if any) of the Anti-CSRF tokens.
 
