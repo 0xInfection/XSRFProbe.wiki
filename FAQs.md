@@ -5,7 +5,7 @@ XSRFProbe has got 2 modules for checking:
 - [Cross-Origin Cookie Validation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cross-site-cookie-validation)
 
 Both of which are crucial to a successful CSRF attack.
-> For a basic and a successful CSRF attack, an attacker needs to get the user's session tokens or trick the user into doing something unsavoury that will generate a Cross-Origin request and make changes using the session of the victim provided that the site which you're scanning should provide the user with long duration session tokens explicitly. 
+> For a basic and a successful CSRF attack, an attacker needs to get the user's session cookies or trick the user into doing something unsavoury that will generate a Cross-Origin request and make changes using the session of the victim provided that the site which you're scanning should provide the user with long duration session tokens explicitly. 
 So it is recommended, that for a thorough assessment of the attack scenario, you should supply a valid cookie (preferably a session cookie).
 
 Another scenario where cookies could be useful is when it gives you an elevated privilege on the site. The cookie you supply will help identify that you're a registered user on the site. This is useful for sites where unless you login, you really don't have access to much of the site (eg. Social Networking sites, e-commerce sites, etc). 
