@@ -32,7 +32,11 @@ Checks on whether the site validates Cross-Origin Referer Header-based requests.
 #### __Anti-CSRF Token Detection__
 Module: [`Token.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Token.py)
 
-Checks on whether the site validates POST requests with Anti-CSRF tokens. XSRFProbe now dissects the POST query and compares every parameter of the query to a [predefined list of known Anti-CSRF tokens](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py). Now when it finds a matching parameter, it starts the next subsequent check.
+Checks on whether the site validates POST requests with Anti-CSRF tokens. There are two checks for this.
+- XSRFProbe first dissects the POST query and compares every parameter of the query to a [predefined list of known Anti-CSRF tokens](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py). 
+- It parses the POST Response for [various Anti-CSRF Token Headers](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py) often used with various frameworks, and records the token.
+
+When after these two checks, it finds a token, it starts the next subsequent check.
 
 #### __Token Strength Calculation__
 Module: [`Entropy.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Entropy.py)
