@@ -57,6 +57,7 @@ Lets get started with the documentation!
         - [Cookie Flag Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-flags-checks)
         - [POST-Based Request Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-based-forgery-checks)
         - [Request Tampering and Forging](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#tampering-and-forging-requests)
+        - [Generating Custom PoCs](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#generating-proof-of-concepts)
         - [Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
 ### [Contributing](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
