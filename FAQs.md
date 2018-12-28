@@ -52,7 +52,7 @@ It means XSRFProbe has successfully DoS'ed the site, by sending a horde of reque
 - [HTTP 503 (Service Unavailable)](https://tools.ietf.org/html/rfc7231#section-6.6.4) - XSRFProbe has most probably DoS'ed the site, hence the Internal Error.
 - [HTTP 429 (Too Many Requests)](https://tools.ietf.org/html/rfc6585#section-4) - Temporary ban on for making too many requests within short time. Using [`--random-agent`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#using-random-user-agents) will help you avoid this error.
 
-#### I am getting `VULNERABLE` in various endpoints, but they're not. Why?
+#### I am getting __`VULNERABLE`__ in various endpoints, but they're not. Why?
 It is quite possible for this tool (though extremely rare) to give out some false positive, although significant efforts have been made to eliminate False Positives, eg. eliminating Self-CSRFs via exclusion lists. However, no False Negatives are produced.
 
 #### Are there different colour codes?
