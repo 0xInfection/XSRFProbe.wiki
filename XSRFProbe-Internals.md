@@ -56,7 +56,10 @@ Now that we have the token, its time XSRFProbe goes for checking whether or not 
 #### __Cookie Persistence__
 Module: [`Persistence.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Persistence.py)
 
-XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got some checks which can detect a persistent cookie by observing the variation of the `Set-Cookie` header under different user-agents.
+XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got two different checks which can detect a persistent cookie by:
+- Parsing the cookies for the [`expires`](https://www.owasp.org/index.php/Testing_for_cookies_attributes_(OTG-SESS-002)#Black_Box_Testing) flag. Once the flag is found, XSRFProbe now extracts the timestamp value from the cookie and determines how long the cookie is persistent.
+- The second check implemented is by observing the variation of the `Set-Cookie` header under different user-agents.
+
 > The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
 
 #### __Cross Site Cookie Validation__
