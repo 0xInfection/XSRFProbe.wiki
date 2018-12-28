@@ -9,7 +9,7 @@ Before submitting a issue make sure you:
 A tactic is to simply glance at the [most recent bugs](), especially if you suspect this a new bug in a process you're sure used to work before. You also might find a bug that's been rejected or closed. In these cases, the problem is usually something external to XSRFProbe -- user error, configuration weirdness, local dependency error, etc.
 
 ### Full Description
-You bug report should have the all basics - a short but descriptive title, a full backtrace of the error, a complete history of how you got there, and version information. This bug is very search-friendly, as well as easy to reproduce.
+You bug report should have the all basics - a short but descriptive title, a full backtrace of the error, a complete history of how you got there, and version information. This kind of bugs are very search-friendly also.
 
 ### Your Environment
 It may be that the bug you're describing only comes up in your environment. The output of the commands `python -v`, and `uname -a` is usually very helpful in understanding and analysing the error.
