@@ -97,7 +97,7 @@ Next, XSRFProbe proceeds for tampering and forging special requests for determin
 
 This time too a comparison takes place between all response contents received and XSRFProbe does the relevant flagging if a vulnerable endpoint is noticed.
 
-#### __Generating Proof of Concepts
+#### __Generating Proof of Concepts__
 Module: [`Generator.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Generator.py)
 
 Now as we have the vulnerability detected, XSRFProbe will now proceed for generating custom PoCs (Proof of Concepts) for the related vulnerability detected. This module has 2 different submodules:
