@@ -90,8 +90,15 @@ Next, XSRFProbe proceeds for tampering and forging special requests for determin
 
 This time too a comparison takes place between all response contents received and XSRFProbe does the relevant flagging if a vulnerable endpoint is noticed.
 
+#### __Generating Proof of Concepts
+Module: [`Generator.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Generator.py)
+
+Now as we have the vulnerability detected, XSRFProbe will now proceed for generating custom PoCs (Proof of Concepts) for the related vulnerability detected. This module has 2 different submodules:
+- __Normal PoC Generator:__ This sub-module generates a PoC form which require user-interaction. This allows you to fill up the form fields by yourself/victim and submit the request __manually__.
+- __Malicious PoC Generator:__ This submodule comes into play only when you supply the [`--malicious`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-poc-forms) argument and let's you generate firms which can be used in real-world exploitation. This module will prompt you to enter the default values of those form fields required and generates auto-submit forms which does __not require any user interaction__ (as soon as you open the form, it will be automatically submitted).
+
 #### __Post-Scan Token Analysis__
-Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Analysis.py)
+Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Analysis.py)
 
 And here comes the bonus part, the post-scan token analysis. After all the scanning and detection phases are complete, XSRFProbe now analyses the Anti-CSRF tokens gathered during all requests. This module has 2 functions:
 - Computing the [Edit Distance](https://en.wikipedia.org/wiki/Edit_distance) of tokens via the Optimal Alignment Distance Algorithm or the [__Damerau-Levenshtein Algorithm__](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance). If the edit distance ratio calculated is less than half than half the length of the Anti-CSRF token, this means the Anti-CSRF token isn't quite strong, since only half of the Anti-CSRF token is generated (dynamic) and other half is known (static).
