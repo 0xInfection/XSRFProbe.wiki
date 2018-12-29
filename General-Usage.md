@@ -168,7 +168,7 @@ This option enables you to skip the Proof of Concept form generation of POST-Bas
 python xsrfprobe.py -u http://example.com/testcsrf.php --skip-poc
 ```
 ### Specifying Output Directory
-Option: `-o` or `--output` | Default: `Default Directory`
+Option: `-o` or `--output` | Default: `output/` Directory
 
 This option enables you to specify the output directory where all logs and stuff will be stored. After a successful scan completion, mainly 6 logs are generated:
 - `vulnerabilities.log` - Log file where all vulnerabilities will be stored.
