@@ -103,7 +103,7 @@ Module: [`Generator.py`](https://github.com/0xInfection/XSRFProbe/blob/master/mo
 
 Now as we have the vulnerability detected, XSRFProbe will now proceed for generating custom PoCs (Proof of Concepts) for the related vulnerability detected. This module has 2 different submodules:
 - __Normal PoC Generator:__ This sub-module generates a PoC form which require user-interaction. This allows you to fill up the form fields by yourself/victim and submit the request __manually__.
-- __Malicious PoC Generator:__ This sub-module comes into play when you supply the [`--malicious`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-poc-forms) argument and let's you generate firms which can be used in real-world exploitation. This module will prompt you to enter the default values of those form fields required and generates auto-submit forms which does __not require any user interaction__ (as soon as you open the form, it will be automatically submitted).
+- __Malicious PoC Generator:__ This sub-module comes into play when you supply the [`--malicious`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-poc-forms) argument and let's you generate PoC forms (malicious) which can be used in real-world exploitation. This module will prompt you to enter the default values of those form fields required and generates auto-submit forms which does __not require any user interaction__ (as soon as you open the form, it will be automatically submitted).
 
 #### __Post-Scan Token Analysis__
 Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Analysis.py)
