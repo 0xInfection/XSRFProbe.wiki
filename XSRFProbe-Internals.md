@@ -13,7 +13,8 @@ Following are the various checks XSRFProbe executes before declaring any endpoin
 8. [Cross-Site Cookie Validation Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cross-site-cookie-validation)
 9. [POST-Based Request Forgery Detection on Forms](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-based-forgery-checks)
 10. [Tampering Requests for Detection Back-End Validation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#tampering-and-forging-requests)
-11. [POST-Scan Token Analysis of all Anti-CSRF Tokens Gathered](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
+11. [CSRF Proof of Concept Generation and Testing](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#generating-proof-of-concepts)
+12. [POST-Scan Token Analysis of all Anti-CSRF Tokens Gathered](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
 #### __Origin Based Forgery Checks__
 Module: [`Origin.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Origin.py)
@@ -102,7 +103,7 @@ Module: [`Generator.py`](https://github.com/0xInfection/XSRFProbe/blob/master/mo
 
 Now as we have the vulnerability detected, XSRFProbe will now proceed for generating custom PoCs (Proof of Concepts) for the related vulnerability detected. This module has 2 different submodules:
 - __Normal PoC Generator:__ This sub-module generates a PoC form which require user-interaction. This allows you to fill up the form fields by yourself/victim and submit the request __manually__.
-- __Malicious PoC Generator:__ This submodule comes into play only when you supply the [`--malicious`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-poc-forms) argument and let's you generate firms which can be used in real-world exploitation. This module will prompt you to enter the default values of those form fields required and generates auto-submit forms which does __not require any user interaction__ (as soon as you open the form, it will be automatically submitted).
+- __Malicious PoC Generator:__ This sub-module comes into play when you supply the [`--malicious`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-poc-forms) argument and let's you generate firms which can be used in real-world exploitation. This module will prompt you to enter the default values of those form fields required and generates auto-submit forms which does __not require any user interaction__ (as soon as you open the form, it will be automatically submitted).
 
 #### __Post-Scan Token Analysis__
 Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Analysis.py)
