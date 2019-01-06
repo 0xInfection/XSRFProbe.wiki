@@ -68,7 +68,7 @@ XSRFProbe has also got significant checks for testing cookie validation and rela
 > The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
 
 #### __Cross Site Cookie Validation__
-Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Cookie.py)
+Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Cookie.py)
 
 Next, XSRFProbe goes about parsing the cookies found for [`SameSite Flags`](https://www.owasp.org/index.php/SameSite). If a Cross-Origin session cookie is found without a [`SameSite Flag`](http://www.sjoerdlangkemper.nl/2016/04/14/preventing-csrf-with-samesite-cookie-attribute/) Attribute, XSRFProbe declares the endpoint as vulnerable. This is yet another highly crucial step in detecting possible cross site request forgeries and XSRFProbe make three consecutive requests to confirm this vulnerability. 
 - First, it sets the `Referer` header similar to the same host netloc, sets the cookie and makes the GET/POST request.
@@ -78,7 +78,7 @@ Next, XSRFProbe goes about parsing the cookies found for [`SameSite Flags`](http
 And finally by context analysis of all three request responses, XSRFProbe determines whether an endpoint is vulnerable to CSRF attacks.
 
 #### __POST-Based Forgery Checks__
-Module: [`CheckPOST.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Checkpost.py)
+Module: [`CheckPOST.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Checkpost.py)
 
 XSRFProbe gathers all forms it finds in every pages it crawls and stores them. Now, it makes requests pretending to be __3 different users submitting the same form__, for determining an end-point as vulnerable.
 - First, it makes a normal request and submits the form as User 1, check if a Anti-CSRF token is present in the request, and takes note of the response content.
@@ -89,7 +89,7 @@ Next it compares the response content via [__Ratcliff-Obershelp Algorithm__](htt
 If XSRFProbe notices considerable response differences via the algorithm, it flags the endpoint as vulnerable to POST-Based Request Forgery attack.
 
 #### __Tampering and Forging Requests__
-Module: [`Tamper.py`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/modules/Tamper.py)
+Module: [`Tamper.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Tamper.py)
 
 Next, XSRFProbe proceeds for tampering and forging special requests for determining whether there is proper back-end validation. To do so, XSRFProbe has got another of 3 sets of checks for determining vulnerability. Here you go:
 - First, XSRFProbe tampers the token by __index removal__, meaning, it removes a character from the Anti-CSRF token, and matches the response content with a normal request's response body.
