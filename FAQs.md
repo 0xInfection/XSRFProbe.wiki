@@ -11,7 +11,7 @@ So it is recommended, that for a thorough assessment of the attack scenario, you
 Another scenario where cookies could be useful is when it gives you an elevated privilege on the site. The cookie you supply will help identify that you're a registered user on the site. This is useful for sites where unless you login, you really don't have access to much of the site (eg. Social Networking sites, e-commerce sites, etc). 
 
 #### Why is using random-user-agents not recommended?
-XSRFProbe usually uses a single [default agent-agent](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L28) pretending to be a legitimate Windows 10 Chrome browser. Using random user-agents is not recommended since, with each iterating request, if the user-agent changes, it might lead to triggering some security mechanisms which in turn might lead to detection (that you are using some kind of automated scanner) and might ultimately lead to IP blocking.
+XSRFProbe usually uses a single [default agent-agent](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L28) pretending to be a legitimate Windows 10 Chrome browser. Using random user-agents is not recommended since, with each iterating request, if the user-agent changes, it might lead to triggering some security mechanisms which in turn might lead to detection (that you are using some kind of automated scanner) and might ultimately lead to IP blocking.
 
 #### What if I want my own custom headers while making requests?
 You can of course set additional headers to the basic existing set of headers using the [`--headers`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#custom-http-headers) argument. XSRFProbe is equipped with a default set of headers to accurately impersonate a standard browser:
@@ -25,7 +25,7 @@ You can of course set additional headers to the basic existing set of headers us
     'Connection'        : 'close'
 }
 ```
-However it is also possible to use a whole new complete set of headers since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
+However it is also possible to use a whole new complete set of headers since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
 1. Your header field name should be the key.
 2. A field value should be assigned to the key.
 
@@ -42,9 +42,9 @@ XSRFProbe has got multiple checks before declaring any endpoint as vulnerable. I
 So as you can understand, the more the form field string generation length, the more stress it causes to the site. So choosing the string length for form filling wisely is crucial.
 
 #### I have some directories which I don't want to scan, is it possible?
-Absolutely. There are often sensitive directories on a website which you might not want XSRFProbe to access, we understand that. So just simply stating a comma separated list of the directories via the argument [`--exclude`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#excluding-directories) will do the magic. You also can head over to the configuration file, `config.py` and edit the [`EXCLUDE_DIRS`](https://github.com/0xInfection/XSRFProbe/blob/xsrfprobe-dev/files/config.py#L113) variable as per the syntax of a Python List.
+Absolutely. There are often sensitive directories on a website which you might not want XSRFProbe to access, we understand that. So just simply stating a comma separated list of the directories via the argument [`--exclude`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#excluding-directories) will do the magic. You also can head over to the configuration file, `config.py` and edit the [`EXCLUDE_DIRS`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L113) variable as per the syntax of a Python List.
 ```
-EXCLUDE_DIRS = ['dontscanme/', 'sensitive/', 'notraffic',] 
+EXCLUDE_DIRS = ['dontscanme/', 'sensitive/', 'notraffic/'] 
 ```
 
 #### During scanning I received a `HTTPError`, what happened?
