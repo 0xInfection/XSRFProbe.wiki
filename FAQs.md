@@ -17,7 +17,7 @@ XSRFProbe usually uses a single [default agent-agent](https://github.com/0xInfec
 You can of course set additional headers to the basic existing set of headers using the [`--headers`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#custom-http-headers) argument. XSRFProbe is equipped with a default set of headers to accurately impersonate a standard browser:
 ```
 {
-    'User-Agent'        : 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0; .NET CLR 2.0.50727)',
+    'User-Agent'        : 'Mozilla/5.0 (Windows; U; Windows NT 10.0; en-US) AppleWebKit/604.1.38 (KHTML, like Gecko) Chrome/68.0.3325.162',
     'Accept'            : 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
     'Accept-Language'   : 'en-US,en;q=0.5',
     'Accept-Encoding'   : 'gzip',
@@ -25,7 +25,7 @@ You can of course set additional headers to the basic existing set of headers us
     'Connection'        : 'close'
 }
 ```
-However it is also possible to use a whole new complete set of headers since XSRFProbe is highly customisable. You can simple head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
+However it is also possible to use a whole new complete set of headers. You can simply head over to the configuration file and edit the [`HEADER_VALUES`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L51) as per the syntax of a standard Python dictionary as follows:
 1. Your header field name should be the key.
 2. A field value should be assigned to the key.
 
