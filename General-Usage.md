@@ -71,7 +71,7 @@ This option allows you to use XSRFProbe's built-in crawler to dynamically discov
 ```
 python xsrfprobe.py -u http://example.com --crawl
 ```
-__WARNING:__ XSRFProbe generates considerable about of requests against the target so be careful while using this option.
+> __WARNING:__ XSRFProbe generates considerable about of requests against the target so be careful while using this option.
 
 ### Adding Cookies
 Option: `-c` or `--cookies`
