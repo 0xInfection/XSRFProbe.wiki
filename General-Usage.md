@@ -71,7 +71,7 @@ This option allows you to use XSRFProbe's built-in crawler to dynamically discov
 ```
 python xsrfprobe.py -u http://example.com --crawl
 ```
-> __WARNING:__ XSRFProbe generates considerable about of requests against the target so be careful while using this option.
+> __WARNING:__ XSRFProbe generates considerable amout of requests against the target so be careful while using this option.
 
 ### Adding Cookies
 Option: `-c` or `--cookies`
@@ -178,7 +178,6 @@ This option enables you to specify the output directory where all logs and stuff
 - `forms-tested.log` - Log file where all forms tested will be stored.
 - `tokens.log` - Log file where all Anti-CSRF tokens are stored (if any).
 Apart from these, if XSRFProbe finds any form vulnerable to POST-Based CSRF, it will generate a PoC form which will be stored there too (unless the `--skip-poc` argument is not supplied).
-
 ### Skip Post-Scan Analysis
 Option: `--no-analysis`
 
@@ -193,18 +192,17 @@ Often you might want to view the response header sent from an application during
 ```
 python xsrfprobe.py -u http://example.com/testcsrf.php --display
 ```
-
 ### Updating XSRFProbe
 Option: `--update`
 
-If this option is enabled, XSRFProbe will check for updates. If a newer version will available, XSRFProbe will download and merge the updates into the current directory.
+If this option is supplied, XSRFProbe will check for updates. If a newer version will available, XSRFProbe will download and merge the updates into the current directory via its seamless update system without losing any of your files.
 ```
 python xsrfprobe.py --update
 ```
 ### XSRFProbe Version
 Option: `--version`
 
-This option displays the current version of XSRFProbe which you're using.
+This option displays the current version of XSRFProbe from [`files/VersionNum`](https://github.com/0xInfection/XSRFProbe/blob/master/files/VersionNum) which you're using.
 ```
-python xsrfprobe.py --update
+python xsrfprobe.py --version
 ```
