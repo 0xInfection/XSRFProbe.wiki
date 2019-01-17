@@ -1,9 +1,9 @@
 __XSRFProbe__ is a toolkit intended to be highly flexible and customisable. Everything the scanner does can be controlled via the [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) configuration file.
 
 ### XSRFProbe Configuration Variables:
-XSRFProbe has got full customisation over its runtime environment. In case if you don't want to enter parameters everytime, you can head over to [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) file and edit them as per your need. Now next time, when you make want to run the tool, just fire it up with `python xsrfprobe.py` and the tool will run according to your configurations set! 
+XSRFProbe has got full customisation over its runtime environment. In case if you don't want to enter parameters everytime, you can head over to [`config.py`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py) file and edit them as per your need. You might want to consider this option if you are a regular tester user. Set you variables, and next time when you want to run the tool, just fire it up with `python xsrfprobe.py` and the tool will run according to your configurations set! 
 
-They are as following:
+The following below are options which you can modify according to your own needs:
 - [`SITE_URL`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L18) - The main site domain which you want to scan.
 - [`CRAWL_SITE`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L22) - The switch which determines whether or not to crawl the site. This option when set to `True` is equivalent to supplying the [`--crawl`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#crawling-the-site) argument and will result in crawling the entire site and scanning all endpoints it finds.
 - [`DEBUG_MODE`](https://github.com/0xInfection/XSRFProbe/blob/master/files/config.py#L21) - Setting this to `False` means decreasing verbosity. This option is equivalent to supplying the [`-q/--quiet`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#controlling-verbosity) argument.
