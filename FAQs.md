@@ -55,6 +55,12 @@ It means XSRFProbe has successfully DoS'ed the site, by sending a horde of reque
 #### I am getting __`VULNERABLE`__ in various endpoints, but they're not. Why?
 It is quite possible for this tool (though extremely rare) to give out some false positive, although significant efforts have been made to eliminate False Positives, eg. eliminating Self-CSRFs via exclusion lists. However, no False Negatives are produced.
 
+#### How do I know if this tool actually works? Where can I test it?
+Eager to test XSRFProbe? There are actually a lot of test websites on which you can test this tool. Below are a few sites and pages where you can test it:
+- http://webscantest.com/csrf/token.php - CSRF Token Reuse Demonstration (Replay Attacks).
+- http://webscantest.com/csrf/csrfpost.php - POST-Based CSRF Demonstration.
+- https://hack.me/101991/login-csrf-concept.html - Hack Me Login CSRF Concept Demonstration. 
+
 #### Are there different colour codes?
 Yes there are! Similar to my previous projects, this is also a command line tool which highlights using colour codes. Red indicates high severity whereas Brown indicates low/moderate severity. Bright Green indicates no vulnerability.
 
