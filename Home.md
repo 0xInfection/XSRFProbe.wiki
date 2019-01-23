@@ -42,6 +42,7 @@ Lets get started with the documentation!
 - [I have some directories which I don't want to scan, is it possible?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-have-some-directories-which-i-dont-want-to-scan-is-it-possible)
 - [During scanning I received a `HTTPError`, what happened?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#during-scanning-i-received-a-httperror-what-happened)
 - [I am getting `VULNERABLE` in various endpoints, but they're not. Why?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#i-am-getting-vulnerable-in-various-endpoints-but-theyre-not-why)
+- [How do I know if this tool actually works?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#how-do-i-know-if-this-tool-actually-works-where-can-i-test-it)
 - [Are there different color codes?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#are-there-different-colour-codes)
 
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
