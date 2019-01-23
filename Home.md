@@ -4,7 +4,8 @@ Welcome to the [__XSRFProbe Wiki__](https://github.com/0xinfection/xsrfprobe/wik
 
 Lets get started with the documentation!
 ### [Getting Started](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started)
-- [Compatibility](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#compatability)
+Knowing the basics and compatibilities and setting XSRFProbe up.
+- [Compatibility](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#compatibility)
     - [Python Versions](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#python-versions)
     - [Operating Systems](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#operating-systems)
     - [Colors](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#colors)
@@ -12,6 +13,7 @@ Lets get started with the documentation!
 - [Installation](https://github.com/0xInfection/XSRFProbe/wiki/Getting-Started#installation)
 
 ### Using XSRFProbe
+Documentation about using XSRFProbe for a general as well as an advanced user. 
 - [__General Usage__](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage)
     - [XSRFProbe Arguments List](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#arguments-list)
     - [Testing a Single Endpoint](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#testing-a-single-endpoint)
@@ -35,6 +37,7 @@ Lets get started with the documentation!
     - [Environment Configuration Variables](https://github.com/0xInfection/XSRFProbe/wiki/Advanced-Usage#xsrfprobe-configuration-variables)
 
 ### [Some Common FAQs](https://github.com/0xInfection/XSRFProbe/wiki/FAQs)
+Discussions and answers to questions on topics which a user should understand.
 - [Why should I supply cookies?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-should-i-supply-cookies)
 - [Why is using random-user-agents not recommended?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#why-is-using-random-user-agents-not-recommended)
 - [What if I want my own custom headers while making requests?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#what-if-i-want-my-own-custom-headers-while-making-requests)
@@ -46,6 +49,7 @@ Lets get started with the documentation!
 - [Are there different color codes?](https://github.com/0xInfection/XSRFProbe/wiki/FAQs#are-there-different-colour-codes)
 
 ### [XSRFProbe Internals](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals)
+Documentation on how XSRFProbe works, its test cases, checks and accuracy. Intended for developers exclusively.
 - [The Generalised Workflow](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#understanding-how-xsrfprobe-works)
     - [Types of Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#types-of-checks)
         - [Origin Based Forgery Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#origin-based-forgery-checks)
@@ -62,12 +66,14 @@ Lets get started with the documentation!
         - [Post-Scan Analysis](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
 
 ### [Contributing](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
+Documentation on tips, and guidelines how a developer should contribute to XSRFProbe.
 - [Contributing to XSRFProbe](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
     - [Conditions](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#conditions)
     - [New Pull Requests](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#for-new-pull-requests)
     - [Coding Style Tips](https://github.com/0xInfection/XSRFProbe/wiki/Contributing#code-contribution-tips)
 
 ### [Reporting Bugs](https://github.com/0xInfection/XSRFProbe/wiki/Contributing)
+Guidelines on how you should submit bugs.
 - [Before Submission](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#before-submitting)
 - [How to Submit](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#how-to-submit-bugs)
     - [Avoiding Duplicates](https://github.com/0xInfection/XSRFProbe/wiki/Reporting-Bugs#avoid-duplicates)
