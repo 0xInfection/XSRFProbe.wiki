@@ -23,6 +23,13 @@ Following are the dependencies that XSRFProbe engine requires:
 Rest of the Python libraries used by XSRFProbe are standard libraries which come pre-installed with a Python 3.x interpreter.
 
 ## Installation
+#### Via Pip:
+XSRFProbe can be easily installed via a simple command if you have `pip`:
+```
+pip install xsrfprobe
+```
+#### Manually:
+Or you can install it yourself. For setting the tool up:
 ➲ Clone the repo locally and navigate to the directory.
 ```
 git clone https://github.com/0xinfection/XSRFProbe.git
@@ -30,10 +37,10 @@ cd XSRFProbe/
 ```
 ➲ Install the dependencies.
 ```
-pip3 install -r requirements.txt
+python setup.py install
 ```
 ➲ Launch the script.
 ```
-python3 xsrfprobe.py
+xsrfprobe --help
 ```
 You'll see the [list of arguments](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#arguments-list) XSRFProbe takes in. Let the scanner load up. It confirms that the site is up and thus the scanning process begins. For more info, head over to the [General Usage](https://github.com/0xinfection/xsrfprobe/wiki/General-Usage) section.
