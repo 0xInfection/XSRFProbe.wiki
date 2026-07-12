@@ -1,115 +1,118 @@
 ## Understanding how XSRFProbe Works
-XSRFProbe has various checks for detecting whether an endpoint is vulnerable to CSRF attacks.
+XSRFProbe does not declare an endpoint vulnerable on a single heuristic. For every form it finds, it first learns what a *successful* submission looks like, then replays that submission under a series of tampered conditions and watches whether the server still accepts it. Each condition maps to a known CSRF defence (or a known way to bypass one) and carries a stable test ID, a severity, and — where relevant — an exploitability precondition.
 
-### Types of Checks:
-Following are the various checks XSRFProbe executes before declaring any endpoint as vulnerable.
-1. [Origin Based Request Validation Check](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#origin-based-forgery-checks)
-2. [Referer Based Request Validation Check](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#referer-based-forgery-checks)
-3. [Anti-CSRF Token Detection in POST Queries](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#anti-csrf-token-detection)
-4. [Anti-CSRF Token Strength Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-strength-calculation)
-5. [Anti-CSRF Token Randomness Calculation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-randomness-calculation)
-6. [Anti-CSRF Token Encoding Detection](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#token-encoding-detection)
-7. [Session Cookie Persistence Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cookie-persistence)
-8. [Cross-Site Cookie Validation Checks](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#cross-site-cookie-validation)
-9. [POST-Based Request Forgery Detection on Forms](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-based-forgery-checks)
-10. [Tampering Requests for Detection Back-End Validation](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#tampering-and-forging-requests)
-11. [CSRF Proof of Concept Generation and Testing](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#generating-proof-of-concepts)
-12. [POST-Scan Token Analysis of all Anti-CSRF Tokens Gathered](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#post-scan-token-analysis)
+This page walks through the scan pipeline and then catalogs every test the engine performs.
 
-#### __Origin Based Forgery Checks__
-Module: [`Origin.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Origin.py)
+### The Scan Pipeline
+Module: [`handler.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/core/handler.py)
 
-Checks on whether the site validates Cross-Origin requests. It has got 2 checks:
-- First, it sets the `Origin` header similar to the same host netloc and makes the request.
-- Second, it sets the `Origin` to a fake website pretending to be making a cross-origin request.
+For each discovered form, the engine runs the following stages in order:
 
-#### __Referer Based Forgery Checks__
-Module: [`Referer.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Referer.py)
- 
-Checks on whether the site validates Cross-Origin Referer Header-based requests. Similarly, this too It has got 2 checks:
-- First, it sets the `Referer` header similar to the same host netloc and makes the request.
-- Second, it sets the `Referer` to a fake website pretending to be making a cross-origin request.
+1. __Form Discovery.__ Every form on the page is parsed ([`Parser.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Parser.py)). Its action, method and enctype are resolved, and its inputs are filled with sensible defaults so it can actually be submitted.
+2. __Benchmarking.__ The form is submitted three times with freshly fetched token/session pairs to build a *baseline of success*. The diff engine strips volatile content (numbers, long hex strings, scripts), intersects the tokens common to all three responses, and auto-calibrates a per-endpoint similarity threshold. This baseline is what every later probe is compared against.
+3. __Forged-Token Probe.__ The form is submitted once more with a *corrupted* anti-CSRF token but a valid session. If the response diverges from the baseline, the server genuinely validates the token; if it still matches, the token is not enforced. This is a far more reliable discriminator than comparing against a plain page load.
+4. __Discriminativeness Gate.__ A plain GET is also sent. If both a forged token *and* a plain GET match the success baseline, a real submission cannot be told apart from a page load, so the response is *non-discriminative* and the body-diff bypass tests are skipped to avoid false positives.
+5. __Test Execution.__ The token, header, cookie, encoding and (optionally) browser tests below are run.
+6. __Proof of Concept.__ For every proven bypass, a tailored PoC is generated.
+7. __Post-Scan Analysis.__ Once all endpoints are scanned, every token gathered across the run is analysed for predictability.
 
-#### __Anti-CSRF Token Detection__
-Module: [`Token.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Token.py)
+> The diff engine ([`diff.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/core/diff.py)) is status-code aware and self-calibrating: near-static pages get a strict match cutoff, dynamic pages a looser one, instead of a single global magic number.
 
-Checks on whether the site validates POST requests with Anti-CSRF tokens. There are two checks for this.
-- XSRFProbe first dissects the POST query and compares every parameter of the query to a [predefined list of known Anti-CSRF tokens](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py). 
-- It parses the POST Response for [various Anti-CSRF Token Headers](https://github.com/0xInfection/XSRFProbe/blob/master/files/paramlist.py) often used with various frameworks, and records the token.
+### Test Catalog
+Each test emits a finding keyed by a stable ID. Findings are graded by [severity and exploitability](https://github.com/0xInfection/XSRFProbe/wiki/XSRFProbe-Internals#severity-and-exploitability).
 
-When after these two checks, it finds a token, it starts the next subsequent check.
+#### __Token Presence Checks (`D`)__
+Module: [`handler.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/core/handler.py), [`Token.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Token.py)
 
-#### __Token Strength Calculation__
-Module: [`Entropy.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Entropy.py)
+Anti-CSRF tokens are detected across the submitted parameters, the request body/query, response headers and cookies, using a curated list of [known token names](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/files/paramlist.py) plus value heuristics (length, character variety) to avoid mislabelling flags or short IDs.
+- __D1__ — No anti-CSRF token present anywhere. The endpoint is directly forgeable.
+- __D2__ — A *login* form (username/email + password) with no token, i.e. login CSRF: an attacker can force a victim to authenticate into an attacker-controlled account.
 
-With the token in hand, XSRFProbe goes for a basic strength check for the Anti-CSRF token. As a standard it is by default set to 5 bytes as minimum and 256 bytes as maximum token length. It compares the strength of the Token and then logs out relevant information.
+#### __Token Tampering Tests (`T`)__
+Module: [`Token.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Token.py)
 
-#### __Token Randomness Calculation__
-Module: [`Entropy.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Entropy.py)
+Run only when a token is present *and* the benchmark is discriminative. Each test tampers with exactly one variable and checks whether the submission still succeeds.
+- __T2__ — Validation depends on the HTTP method. The request is replayed with `GET`↔`POST` switched.
+- __T3__ — The token parameter (and any matching double-submit cookie) is removed entirely.
+- __T4__ — The token is not tied to the session: a token minted in a fresh, unauthenticated session is replayed with the victim's session.
+- __T5__ — The token is tied to a *non-session* cookie (e.g. `csrfKey`) rather than the session; a self-issued token+cookie pair is replayed.
+- __T6__ — Naive double-submit cookie: the server only checks that the body token equals the cookie token, with no session/crypto binding. Both are set to an attacker-chosen value.
+- __T7__ — The token parameter is present but empty.
+- __T8__ — A token carried in a custom request header can be omitted or replaced with an arbitrary value.
 
-Next, XSRFProbe goes for a token randomness check by calculating [Entropy](http://en.wikipedia.org/wiki/Entropy_%28information_theory%29) of the Anti-CSRF token.
-> For a particular web application to be attack proof, all Anti-CSRF tokens must be of high Entropy (highly random), so that specific pattern of token generation isn't detected.
+#### __Method Override & Content-Type Bypasses (`M`)__
+Module: [`Token.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Token.py), [`handler.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/core/handler.py)
+- __M1__ — A `GET` request carrying `_method=POST` is honoured as a state-changing POST while skipping token validation.
+- __M2__ — An `X-HTTP-Method-Override` (or similar) header downgrades the method. Only flagged when CORS actually permits a credentialed cross-site request carrying that header — otherwise it is server-side only and not browser-exploitable.
+- __M4__ — The form is accepted, *without* a token, under an alternate `Content-Type` (`text/plain`, `application/json`).
 
-For this purpose [__Shannon Entropy__](http://bearcave.com/misl/misl_tech/wavelets/compression/shannon.html) is used. As a base standard, a token with entropy above `2.4` is considered strong and un-forgable. An entropy lower than that of `2.4`, isn't considered random enough and can be easily forged via guessing/bruteforcing.
+#### __Origin Validation Checks (`O`)__
+Module: [`Origin.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Origin.py)
 
-#### __Token Encoding Detection__
-Module: [`Encoding.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Encoding.py)
+Tests whether `Origin`-header validation can be defeated.
+- __O1__ — Server accepts `Origin: null` (produced by sandboxed iframes, `file://`, and cross-origin redirects).
+- __O2__ — Server accepts a spoofed subdomain origin (`https://target.com.evil-attacker.com`), defeating naive "starts-with"/regex checks.
+- __O3__ — Server accepts the request with the `Origin` header omitted entirely.
 
-Now that we have the token, its time XSRFProbe goes for checking whether or not the token is string encoded. XSRFProbe has a very efficient module which uses regular expressions and it can easily detect almost every string encoding type easily. If XSRFProbe finds a particular token string encoded, it flags the endpoint as vulnerable. 
-> If the token is some sort of encoded string hash, and not some randomly generated token, the application is most probably vulnerable in-spite of presence of CSRF tokens, since many tokens can probably be decrypted and a specific sequence of token generation can be predicted.
+#### __Referer Validation Checks (`R`)__
+Module: [`Referer.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Referer.py)
 
-#### __Cookie Persistence__
-Module: [`Persistence.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Persistence.py)
+Tests whether `Referer`-header validation is present and defeatable.
+- __R0__ — The `Referer` header is not validated at all (a weak control on its own).
+- __R1__ — Validation depends on the header being present; omitting `Referer` (and `Origin`) is accepted.
+- __R2a__ — Regex bypass with the target as a subdomain of the attacker (`https://target.com.evil-attacker.com/csrf`).
+- __R2b__ — Regex bypass with the target in the query string (`http://evil-attacker.com/csrf?target.com`, paired with `Referrer-Policy: unsafe-url`).
+- __R2c__ — Regex bypass with the target in the path (`http://evil-attacker.com/target.com/csrf`).
 
-XSRFProbe has also got significant checks for testing cookie validation and relative persistence. This is a crucial step and XSRFProbe has got two different checks which can detect a persistent cookie by:
-- Parsing the cookies for the [`expires`](https://www.owasp.org/index.php/Testing_for_cookies_attributes_(OTG-SESS-002)#Black_Box_Testing) flag. Once the flag is found, XSRFProbe now extracts the timestamp value from the cookie and determines how long the cookie is persistent.
-- The second check implemented is by observing the variation of the `Set-Cookie` header under different user-agents.
+> Referer/Origin tests are skipped when a token is confirmed to be enforced, since a bypass request would still carry a valid token and produce a false positive. This can be overridden (for research) with [`--force-header-tests`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage).
 
-> The module works most efficiently when you supply a cookie with the [`-c/--cookie`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#adding-cookies) argument.
+#### __Cookie & SameSite Checks (`C`)__
+Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Cookie.py)
 
-#### __Cross Site Cookie Validation__
-Module: [`Cookie.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Cookie.py)
+`Set-Cookie` lines are parsed with the standard-library cookie parser (robust to folded headers and quoting) and each cookie's `SameSite` posture is assessed.
+- __C1__ — A cookie's `SameSite` attribute is weak: `None` (no protection), `None` without `Secure` (rejected by modern browsers), or absent (relies on the browser's Lax-by-default, not enforced on legacy clients). `Lax`/`Strict` are recorded as strengths.
+- __C2__ — No cookie on the endpoint carries a `SameSite` attribute at all.
 
-Next, XSRFProbe goes about parsing the cookies found for [`SameSite Flags`](https://www.owasp.org/index.php/SameSite). If a Cross-Origin session cookie is found without a [`SameSite Flag`](http://www.sjoerdlangkemper.nl/2016/04/14/preventing-csrf-with-samesite-cookie-attribute/) Attribute, XSRFProbe declares the endpoint as vulnerable. This is yet another highly crucial step in detecting possible cross site request forgeries and XSRFProbe make three consecutive requests to confirm this vulnerability. 
-- First, it sets the `Referer` header similar to the same host netloc, sets the cookie and makes the GET/POST request.
-- Second, it sets the `Referer` header to a fake website so as to pretend making a cross-origin request, this time without the cookie.
-- And finally, comes the highly crucial check, it sets the `Referer` header to a fake website, pretending to be a Cross-Origin request, but this time with the cookie value supplied. 🙃
+#### __Token Encoding Detection (`E`)__
+Module: [`Encoding.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Encoding.py)
+- __E1__ — The token matches a structured hash format (with salts/prefixes) suggesting predictable generation. Bare hex/base64 strings that could be strong random tokens are deliberately *not* flagged, keeping this signal low-noise.
 
-And finally by context analysis of all three request responses, XSRFProbe determines whether an endpoint is vulnerable to CSRF attacks.
+#### __Browser-Based SameSite Bypasses (`S`)__
+Module: [`Browser.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Browser.py)
 
-#### __POST-Based Forgery Checks__
-Module: [`CheckPOST.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Checkpost.py)
+Only run with [`--browser`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage) (headless Firefox), where a real browser is needed to exercise the bypass.
+- __S2__ — `SameSite=Strict` bypassed via a client-side/open-redirect gadget on the target origin.
+- __S3__ — `SameSite=Strict` bypassed via reflected XSS on a sibling subdomain (subdomains enumerated via crt.sh; requires `--enum-subdomains`).
+- __S4__ — `SameSite=Lax` bypassed via cookie refresh: cookies lack an explicit `SameSite` and an OAuth/SSO refresh flow is present, opening a short cross-site POST window.
 
-XSRFProbe gathers all forms it finds in every pages it crawls and stores them. Now, it makes requests pretending to be __3 different users submitting the same form__, for determining an end-point as vulnerable.
-- First, it makes a normal request and submits the form as User 1, check if a Anti-CSRF token is present in the request, and takes note of the response content.
-- Second, it makes another request and submits the same form as User 2, checking for any Anti-CSRF Token presence in request, and takes note of response content. Similarly it makes a third request.
+#### __Post-Scan Token Analysis (`A`)__
+Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Analysis.py)
 
-Next it compares the response content via [__Ratcliff-Obershelp Algorithm__](http://wstoop.co.za/ratcliff.php) and determines the number of differences between response lengths.
+After scanning, tokens grouped by field name (with ≥2 distinct samples) are analysed for predictability using Shannon [entropy](http://en.wikipedia.org/wiki/Entropy_%28information_theory%29), the normalised [Levenshtein](https://en.wikipedia.org/wiki/Levenshtein_distance) edit distance between samples, and the shared static prefix.
+- __A1__ — The token field looks forgeable: low inter-token variance (min normalised edit distance below `0.5`) or a small dynamic component (~6 chars or fewer, brute-forceable). Otherwise it is recorded as a strength.
 
-If XSRFProbe notices considerable response differences via the algorithm, it flags the endpoint as vulnerable to POST-Based Request Forgery attack.
+### Severity and Exploitability
+Module: [`severity.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/files/severity.py)
 
-#### __Tampering and Forging Requests__
-Module: [`Tamper.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Tamper.py)
+Every test ID maps to a severity and, where the attack needs more than a victim visiting an attacker page, an explicit precondition note.
 
-Next, XSRFProbe proceeds for tampering and forging special requests for determining whether there is proper back-end validation. To do so, XSRFProbe has got another of 3 sets of checks for determining vulnerability. Here you go:
-- First, XSRFProbe tampers the token by __index removal__, meaning, it removes a character from the Anti-CSRF token, and matches the response content with a normal request's response body.
-- Secondly, it goes for tampering the token string by __index replacement__, which means it replaces a single character from a specific index and replaces it with another character, so as to keep the token length same and makes the request. Again the usual comparison takes place.
-- And finally, XSRFProbe entirely removes the Anti-CSRF token parameter from the POST query and makes the request. 
+| Severity | Tests | Meaning |
+| --- | --- | --- |
+| __HIGH__ | `D1`, `T2`, `T3`, `T4`, `T7`, `T8`, `M1`, `M2`, `M4`, `A1` | Missing or broken token defence — directly forgeable. |
+| __MEDIUM__ | `D2`, `T5`, `T6`, `O1`, `O2`, `O3`, `R1`, `R2a`, `R2b`, `R2c`, `E1`, `S2`, `S3`, `S4` | Exploitable only under an additional precondition or a weaker control. |
+| __LOW__ | `R0`, `C1`, `C2` | Weak control or hygiene issue. |
 
-This time too a comparison takes place between all response contents received and XSRFProbe does the relevant flagging if a vulnerable endpoint is noticed.
+Notable preconditions surfaced in reports:
+- __`T5`, `T6`__ require the attacker to be able to *write* the CSRF cookie (subdomain cookie-tossing, a cookie-injection gadget, or an HTTP MITM).
+- __`M2`__ requires permissive CORS that lets the custom header ride a credentialed cross-site request.
+- __`R0`–`R2c`__ are only meaningful where Referer validation is the *sole* CSRF defence.
+- __`D1`, `D2`, `C2`__ carry the reminder that browsers default cookies to `SameSite=Lax`, which already blocks most cross-site POSTs.
 
-#### __Generating Proof of Concepts__
-Module: [`Generator.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Generator.py)
+### Proof of Concept Generation
+Module: [`Generator.py`](https://github.com/0xInfection/XSRFProbe/blob/master/xsrfprobe/modules/Generator.py)
 
-Now as we have the vulnerability detected, XSRFProbe will now proceed for generating custom PoCs (Proof of Concepts) for the related vulnerability detected. This module has 2 different submodules:
-- __Normal PoC Generator:__ This sub-module generates a PoC form which require user-interaction. This allows you to fill up the form fields by yourself/victim and submit the request __manually__.
-- __Malicious PoC Generator:__ This sub-module comes into play when you supply the [`--malicious`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage#generating-malicious-poc-forms) argument and let's you generate PoC forms (malicious) which can be used in real-world exploitation. This module will prompt you to enter the default values of those form fields required and generates auto-submit forms which does __not require any user interaction__ (as soon as you open the form, it will be automatically submitted).
+When a bypass is proven, PoCs are generated *scoped to the form's method, enctype and the specific bypass* — not a single generic form. Depending on the finding this includes auto-submitting POST forms, hidden-`<img>`/link GET payloads, `iframe` and `XHR`/`fetch` variants, method-override and `Content-Type` bypass payloads, double-submit cookie forgeries, and Referer-suppressed submissions. With [`--browser --auto-validate-poc`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage) each PoC is opened in headless Firefox and re-checked against the success baseline to confirm it actually fires.
 
-#### __Post-Scan Token Analysis__
-Module: [`Analysis.py`](https://github.com/0xInfection/XSRFProbe/blob/master/modules/Analysis.py)
+PoC generation can be disabled with [`--skip-poc`](https://github.com/0xInfection/XSRFProbe/wiki/General-Usage).
 
-And here comes the bonus part, the post-scan token analysis. After all the scanning and detection phases are complete, XSRFProbe now analyses the Anti-CSRF tokens gathered during all requests. This module has 2 functions:
-- Computing the [Edit Distance](https://en.wikipedia.org/wiki/Edit_distance) of tokens via the Optimal Alignment Distance Algorithm or the [__Damerau-Levenshtein Algorithm__](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance). If the edit distance ratio calculated is less than half than half the length of the Anti-CSRF token, this means the Anti-CSRF token isn't quite strong, since only half of the Anti-CSRF token is generated (dynamic) and other half is known (static).
-- Detecting the pattern of Anti-CSRF Token generation as well as the static part and dynamic part (if any) of the Anti-CSRF tokens.
-
-So this was all about how XSRFProbe works under the hood. The source is highly documented and if you like you can go through the [source code](https://github.com/0xInfection/XSRFProbe) to understand some relevant points how this tool works.
+The source is heavily documented; browse the [source code](https://github.com/0xInfection/XSRFProbe) for the finer details of each check.

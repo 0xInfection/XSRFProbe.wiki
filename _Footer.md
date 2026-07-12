@@ -1,1 +1,1 @@
-Last Updated &mdash; 31/10/2019 by [@0xInfection](https://twitter.com/0xinfection/)
+Last Updated &mdash; 12/07/2026 by [@0xInfection](https://twitter.com/0xinfection/)
